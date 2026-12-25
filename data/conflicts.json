@@ -1,0 +1,990 @@
+{
+  "892f1215413d0153a249963e422f7baa910a46d7a871a29ba92889123b8d4e16": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "septoria_leaf_spot",
+      "bacterial_spot"
+    ]
+  },
+  "b9ad9206e32abf4833c76012098e1581b73230f390cd45871cb93994d24d8c59": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "septoria_leaf_spot",
+      "bacterial_spot"
+    ]
+  },
+  "c958e08f493a0d8b8b41154f117c3d123757f81bfb351259c2fe024d3b6246d6": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "leaf_mold",
+      "bacterial_spot"
+    ]
+  },
+  "050b73454f7fa28a0dc26fa17f80c03cd0e93d780ade753436eaa03e5ddc62bd": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "leaf_mold",
+      "bacterial_spot"
+    ]
+  },
+  "5c2008588f1b903ea27d4e528df98187ca8ded9e29965e2b588a90184b12ce4f": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"较大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "late_blight",
+      "early_blight"
+    ]
+  },
+  "84bd56d0635caffa9874b047a7b963edd37eb2ed17af264640b3e838e5849ef1": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "late_blight",
+      "early_blight"
+    ]
+  },
+  "03b419963ae116caef243694f6ca4ca061e7e0f57d2ce39718796332ad916d27": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？\n资料：\n1. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"较大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "bacterial_spot",
+      "early_blight"
+    ]
+  },
+  "bc55f33510d2f99341ae17705ec71a6a867477556478f276adce88733c219777": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"较大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "bacterial_spot",
+      "early_blight"
+    ]
+  },
+  "0d6fb5989fb3890cc1501cf75c9711980f8f928fb83e326ea0b89774ec9c2a29": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"较大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "leaf_mold",
+      "early_blight"
+    ]
+  },
+  "ae30233f718be67734d12ed99b90c0876f31315ad41bb4c6595ca7694a1528b6": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"啲斑大咗之後，好似箭靶噉一圈圈。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "leaf_mold",
+      "early_blight"
+    ]
+  },
+  "a7da9a3f9cc54515c567e49919f892ee942ef7fdeda86a3297c9e00f9ed257e5": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "leaf_mold",
+      "septoria_leaf_spot"
+    ]
+  },
+  "16214faa37a9d0eaee1b2fb3dbb014ec28f265cc1599c58c211f3a049f1b867e": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "leaf_mold",
+      "septoria_leaf_spot"
+    ]
+  },
+  "2f57bfd20744d51dd3f97220df8f7822a869c092fdbf8d90cbb3ed15b0a77377": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？\n资料：\n1. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶斑中心常会脱落，形成小孔。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "bacterial_spot",
+      "septoria_leaf_spot"
+    ]
+  },
+  "775740af3e742fabbf4cd360cdcb2aebbc07cb127ce0b815f9297da8e1fe1963": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "bacterial_spot",
+      "septoria_leaf_spot"
+    ]
+  },
+  "a9f55216506521d9a7e7741b776a7d6f3a25ea520f7489c86d89acaaa8ae4c7a": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？\n资料：\n1. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "bacterial_spot",
+      "leaf_mold"
+    ]
+  },
+  "2b032b6aad4e9d3f6573213ae30a4f5feb7cce87f6669057fcb87e85c82064ff": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "bacterial_spot",
+      "leaf_mold"
+    ]
+  },
+  "e1fa07077fbeb148d803580db5d7d5ed2c41a43ae90b9f02570db72ba794b5d1": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "late_blight",
+      "leaf_mold"
+    ]
+  },
+  "b21ab4793fbcb313a1f2716f8d2519a4ab83eb1036a22d45ca7843041e9682af": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉背可见橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "late_blight",
+      "leaf_mold"
+    ]
+  },
+  "0687ae4677c42fc748ef028f81e7068395b513fe77c809be7287d17b1deec3a7": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "septoria_leaf_spot",
+      "leaf_mold"
+    ]
+  },
+  "7e492332e7d1330bfdff6ae891f8d519a5b70a3599b6d110d791d98bc689ac60": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "septoria_leaf_spot",
+      "leaf_mold"
+    ]
+  },
+  "614ff22056c2e204770d9083809f72daa245a894d6722d68c4bcd0213e7e6223": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：大片褐斑的外沿发绿带灰，斑块跨过了叶脉。哪条番茄叶病描述更符合观察？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      }
+    ],
+    "question": "大片褐斑的外沿发绿带灰，斑块跨过了叶脉。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "leaf_mold",
+      "late_blight"
+    ]
+  },
+  "f0680e7f577c0fe7141da9c7bd63d437b0958ae7e3d0a6fb8c9e28fc07dedd91": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：塊啡色大斑過咗條葉脈，旁邊綠綠灰灰。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑对应的葉背可见橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      }
+    ],
+    "question": "塊啡色大斑過咗條葉脈，旁邊綠綠灰灰。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "leaf_mold",
+      "late_blight"
+    ]
+  },
+  "77d97d76e4ff10a59ae0920c86d093bd35b9b7658c811dbf6f5961f56cbed588": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：大片褐斑的外沿发绿带灰，斑块跨过了叶脉。哪条番茄叶病描述更符合观察？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      }
+    ],
+    "question": "大片褐斑的外沿发绿带灰，斑块跨过了叶脉。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "early_blight",
+      "late_blight"
+    ]
+  },
+  "41521a74f2ea02c4cff89830b7c12dda899b2741da924a92b7179b4c18f935b8": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：塊啡色大斑過咗條葉脈，旁邊綠綠灰灰。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      }
+    ],
+    "question": "塊啡色大斑過咗條葉脈，旁邊綠綠灰灰。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "early_blight",
+      "late_blight"
+    ]
+  },
+  "675f8c4239e3f045eafdfcfcb00d4843e20bff7a6ed1695764cfc714dd5f8c2b": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：大片褐斑的外沿发绿带灰，斑块跨过了叶脉。哪条番茄叶病描述更符合观察？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      }
+    ],
+    "question": "大片褐斑的外沿发绿带灰，斑块跨过了叶脉。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "septoria_leaf_spot",
+      "late_blight"
+    ]
+  },
+  "f355aa06c81bbaee02f1c41eb3ae28a447e2c2c9e90aa4f2331f935ecdc08764": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：塊啡色大斑過咗條葉脈，旁邊綠綠灰灰。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      }
+    ],
+    "question": "塊啡色大斑過咗條葉脈，旁邊綠綠灰灰。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "septoria_leaf_spot",
+      "late_blight"
+    ]
+  },
+  "0f14cbef5ce1d704a1085320c95ab72edd4c222011785ef0d94b761e654edffa": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"较大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "early_blight",
+      "bacterial_spot"
+    ]
+  },
+  "c681f39b9098aa6c623e4c537efa8b2717b358b4267824126fc84d4b7f0891cf": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"較大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "early_blight",
+      "bacterial_spot"
+    ]
+  },
+  "cbe37cf794a1cc26f76232d4876fe197a76b4146642f81e7c52f5c8de21a808a": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "斑的正中缺了一块，能从洞里看过去。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "late_blight",
+      "bacterial_spot"
+    ]
+  },
+  "ffa4ae3c7605111b59c50e7277fe84c8bcc16f4131dfbc904fc4ac011777aced": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+      }
+    ],
+    "question": "葉上啲斑穿咗窿，中間甩咗。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "late_blight",
+      "bacterial_spot"
+    ]
+  },
+  "244790ac503e92b4c79a66be178d106ee2df2c18d1249e381cd5ecb5261bf343": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "early_blight",
+      "septoria_leaf_spot"
+    ]
+  },
+  "10d2429433ca17fb6476a8559ded3e0292dd1c0b86c42c6b7f6879974b95cc89": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "early_blight",
+      "septoria_leaf_spot"
+    ]
+  },
+  "1fd8a21963a397252cd184a52271f7ee29e0add316a5072c7031444c7a65425e": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "翻到叶子背面，斑块下面有一层棕绿色的细毛。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "early_blight",
+      "leaf_mold"
+    ]
+  },
+  "f814f5f614c2ece52cb9fdc20bc0747dceaf7b47ef22622da78a432dd1f27e14": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+      }
+    ],
+    "question": "反轉塊葉睇，斑下面生咗啲啡綠色嘅幼毛。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "early_blight",
+      "leaf_mold"
+    ]
+  },
+  "6cb1ffce2cffa03999bc011da2826f3e1b496258f42e8dfeca66412af4d5603a": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"较大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "老斑点像靶子，有一圈套一圈的纹路。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "septoria_leaf_spot",
+      "early_blight"
+    ]
+  },
+  "8ee8bd05e5ec89e42d591bdd89574caafdff644349a3b2c4cb3ac67c288ccec3": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 2,\n  \"quote\": \"較大的病斑可见靶状同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+      }
+    ],
+    "question": "啲斑大咗之後，好似箭靶噉一圈圈。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "septoria_leaf_spot",
+      "early_blight"
+    ]
+  },
+  "094b3a6aaef9bb598bbbd42830219600d0ea61459011ab58e18c07c0695555e7": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "斑点很小，中间颜色浅得发白，周围一圈比较黑。哪条番茄叶病描述更符合观察？",
+    "codes": [
+      "late_blight",
+      "septoria_leaf_spot"
+    ]
+  },
+  "380d511f36f267b99965110968313dc18e0f02e5e8f6d6a688c8db5ef4c436d2": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？\n资料：\n1. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/"
+      }
+    ],
+    "question": "啲細斑出面一圈好深色，裏面就白白哋。邊句最似我見到嘅番茄葉斑？",
+    "codes": [
+      "late_blight",
+      "septoria_leaf_spot"
+    ]
+  }
+}

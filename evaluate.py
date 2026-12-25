@@ -1,4 +1,4 @@
-"""Paired evaluation on disjoint leaf groups. No image label enters retrieval or generation."""
+"""First-turn retrieval uses predictions. Simulated follow-ups use label-derived clues."""
 
 import csv
 import json
@@ -32,6 +32,7 @@ STRATEGIES = [
     "joint",
     "simulated",
     "second_turn",
+    "direct_noisy",
     "noisy",
 ]
 
@@ -97,8 +98,12 @@ def interventions(row, threshold, noise):
     row["joint"], row["reason"] = decision(*args)
     # Simulations use a privileged class-specific observation only after deferral.
     # They are never combined with measured first-turn results.
-    row["simulated"] = row["joint"] or decision(*args, observation=row["truth"])[0]
-    for label, observation in [("second_turn", row["truth"]), ("noisy", noise)]:
+    row["noisy_observation"] = noise
+    for label, direct, observation in [
+        ("second_turn", "simulated", row["truth"]),
+        ("noisy", "direct_noisy", noise),
+    ]:
+        row[direct] = row["joint"] or decision(*args, observation=observation)[0]
         row[label] = row["joint"]
         if not row["joint"] and observation in pair and followup(pair, observation)[3]:
             row[label] = observation

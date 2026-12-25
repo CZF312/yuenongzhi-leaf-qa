@@ -1,0 +1,42 @@
+[
+  {
+    "crop": "马铃薯",
+    "disease": "early_blight",
+    "kind": "care",
+    "zh": "块茎膨大期防治重点是晚疫病、早疫病、二十八星瓢虫、马铃薯块茎蛾、豆芫菁等病虫。",
+    "quote": "块茎膨大期防治重点是晚疫病、早疫病、二十八星瓢虫、马铃薯块茎蛾、豆芫菁等病虫。",
+    "source": "https://www.moa.gov.cn/xw/zxfb/202502/t20250228_6470753.htm"
+  },
+  {
+    "crop": "马铃薯",
+    "disease": "late_blight",
+    "kind": "sign",
+    "zh": "受侵染的马铃薯块茎会变色，可呈褐色、红色或紫色，并可继发软腐。",
+    "quote": "Infected potato tubers become discolored (anywhere from brown to red to purple) and infected by secondary soft rot bacteria",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+  },
+  {
+    "crop": "马铃薯",
+    "disease": "late_blight",
+    "kind": "care",
+    "zh": "清除自生马铃薯植株，因为染病块茎可长出染病植株。",
+    "quote": "Control volunteer potato plants, as infected plants can grow from infected tubers.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+  },
+  {
+    "crop": "辣椒",
+    "disease": "bacterial_spot",
+    "kind": "sign",
+    "zh": "辣椒叶片上的褐色圆斑较小，没有黄色晕圈，中心不会脱落。",
+    "quote": "Pepper leaves have small (less than 1/8 inch), brown, circular spots that do not have a yellow halo, and centers do not fall out.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper"
+  },
+  {
+    "crop": "辣椒",
+    "disease": "bacterial_spot",
+    "kind": "care",
+    "zh": "采用沟灌或滴灌，避免从上方喷灌。",
+    "quote": "Use furrow or drip irrigation instead of overhead irrigation.",
+    "source": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/"
+  }
+]

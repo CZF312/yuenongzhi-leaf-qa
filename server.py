@@ -13,6 +13,7 @@ from PIL import Image
 from leaf import BANK, QUESTION, ROOT, X, encode, review
 
 SUMMARY = json.loads((ROOT / "results/summary.json").read_text(encoding="utf8"))
+STRESS = json.loads((ROOT / "results/stress.json").read_text(encoding="utf8"))
 SAMPLES = [int(i) for i in X["queries"]]
 
 
@@ -31,7 +32,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if urlsplit(self.path).path == "/info":
-            self.reply(dict(bank=BANK, examples=SAMPLES, question=QUESTION, summary=SUMMARY))
+            self.reply(
+                dict(bank=BANK, examples=SAMPLES, question=QUESTION, summary=SUMMARY, stress=STRESS)
+            )
         else:
             super().do_GET()
 
@@ -51,7 +54,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not isinstance(question, str) or not 0 < len(question.strip()) <= 180:
                 return self.reply({"error": "请填写 1 至 180 字的问题。"}, 400)
             observation = data.get("observation", "")
-            if observation and observation not in BANK:
+            if observation not in ("", "unknown") and observation not in BANK:
                 raise ValueError
             if data.get("photo"):
                 feature = encode(base64.b64decode(data["photo"], validate=True))

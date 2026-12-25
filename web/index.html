@@ -42,7 +42,8 @@
         <h3><label for="question">粤语 / 普通话提问</label></h3>
         <textarea id="question" rows="2" maxlength="180"></textarea>
         <div class="line">
-          <button id="reset">恢复示例问题</button
+          <button id="reset">鉴别示例</button
+          ><button id="manage">管理示例</button
           ><button class="primary" id="submit">分析叶片　→</button>
         </div>
       </section>
@@ -55,6 +56,7 @@
               <small id="reason"></small>
             </div>
             <h1 id="answer"></h1>
+            <div id="care" hidden></div>
             <div id="details"></div>
             <h3>你还观察到了什么？</h3>
             <div class="choices" id="options"></div>
@@ -97,6 +99,26 @@
         <p class="note">
           追问使用按标签构造的典型症状。带噪组中有 34
           张叶片的提示被替换成其他类别特征。
+        </p>
+      </section>
+      <section class="panel">
+        <h2>指定病种后，检索能找到合适的资料吗？</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>检索方法</th>
+                <th>完整库命中 / 20</th>
+                <th>缺项暂缓 / 20</th>
+                <th>低覆盖暂缓 / 12</th>
+                <th>低覆盖跨作物 / 12</th>
+              </tr>
+            </thead>
+            <tbody id="stress"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          五类病害各有两种语言、两种问法。缺项时移除所问资料，低覆盖时仅保留早、晚疫病的番茄资料。过滤同时核对作物和问题意图。
         </p>
       </section>
       <section class="panel">

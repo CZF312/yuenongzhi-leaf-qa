@@ -32,6 +32,12 @@ function render(data) {
       ? "优先核对" + disease(data.code)
       : "先核对两种病斑特征";
   $("details").replaceChildren();
+  $("care").hidden = !data.wants_care || data.blocked;
+  $("care").textContent = data.care
+    ? `若确认为${disease(data.code)}，可参考以下管理措施。${data.care.zh}`
+    : data.code
+      ? "当前缺少对应的番茄管理资料，暂缓建议。"
+      : "请先核对病斑特征，暂缓管理建议。";
   $("options").replaceChildren();
   $("options").previousElementSibling.hidden = data.blocked;
   if (!data.blocked) {
@@ -50,7 +56,7 @@ function render(data) {
     if (observation)
       item($("options"), "button", "撤回补充").onclick = () => run();
   }
-  if (observation === "unknown") {
+  if (observation === "unknown" && !data.blocked) {
     $("answer").textContent = "暂缓判断，请补拍叶背与整株";
     $("reason").textContent = "缺少可区分的细节";
   }
@@ -70,9 +76,14 @@ function render(data) {
   $("engine").textContent = data.engine;
   $("citations").replaceChildren();
   $("citations").parentElement.hidden = data.blocked;
-  data.evidence.forEach((d, i) => {
+  const sources = data.care ? [...data.evidence, data.care] : data.evidence;
+  sources.forEach((d) => {
     const details = item($("citations"), "details", "");
-    item(details, "summary", `${disease(d.disease)}　${d.title}`);
+    item(
+      details,
+      "summary",
+      `${disease(d.disease)} · ${d.kind === "care" ? "管理" : "鉴别"}　${d.title}`,
+    );
     item(details, "p", d.quote);
     const link = item(
       details,
@@ -87,7 +98,9 @@ function render(data) {
     ? `模型节选与第 ${data.selected + 1} 条中文资料一致 · 查看核验`
     : "未通过逐句匹配 · 查看原始输出";
   $("raw").textContent =
-    data.query + "\n" + (data.raw || "本地生成服务未开启，已返回资料原句。");
+    `原问题　${data.question}\n鉴别请求　${data.query}\n` +
+    (data.raw || "本地生成服务未开启，已返回资料原句。") +
+    (data.care ? "\n管理建议另按原问题检索并核对作物、病种和用途。" : "");
   $("raw").parentElement.open = false;
   $("out").hidden = false;
   $("notice").hidden = true;
@@ -112,7 +125,7 @@ async function run(extra = "") {
         photo,
         question,
         blur: blurMode,
-        observation: extra === "unknown" ? "" : extra,
+        observation: extra,
       }),
     });
     const data = await response.json();
@@ -144,8 +157,10 @@ function results() {
     top1: "直接采用视觉首选",
     dual: "双候选检索",
     joint: "距离与引文核验",
-    second_turn: "追加模拟观察",
-    noisy: "追加带噪模拟观察",
+    simulated: "正确线索 · 直接映射",
+    second_turn: "正确线索 · 模型核验",
+    direct_noisy: "带噪线索 · 直接映射",
+    noisy: "带噪线索 · 模型核验",
   };
   for (const [key, title] of Object.entries(names)) {
     const line = item($("bars"), "div", "");
@@ -157,6 +172,24 @@ function results() {
       const part = item(bar, "span", count || "");
       part.style.width = (100 * count) / summary.overall.n + "%";
     }
+  }
+  const tests = info.stress;
+  const methods = {
+    hybrid: "混合检索",
+    transfer: "迁移重排",
+    hybrid_guard: "混合检索 + 过滤",
+    guard: "迁移重排 + 过滤",
+  };
+  for (const [key, name] of Object.entries(methods)) {
+    const tr = item($("stress"), "tr", "");
+    for (const value of [
+      name,
+      tests.完整[key].命中,
+      tests.缺项[key].恰当暂缓,
+      tests.低覆盖[key].恰当暂缓,
+      tests.低覆盖[key].跨作物,
+    ])
+      item(tr, "td", value ?? 0);
   }
   for (const [code, row] of Object.entries(summary.by_disease)) {
     const tr = item($("rows"), "tr", "");
@@ -186,6 +219,10 @@ async function init() {
   };
   $("reset").onclick = () => {
     $("question").value = info.question;
+    run();
+  };
+  $("manage").onclick = () => {
+    $("question").value = "番茄叶片有斑，管理上应该怎么处理？";
     run();
   };
   $("question").oninput = () => {

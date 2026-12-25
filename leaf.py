@@ -130,22 +130,31 @@ def embedding(text):
 
 
 def management(question):
-    return bool(re.search("管理|防控|處理|处理|怎么办|点搞|點搞|防治|浇水|澆水", question))
+    return bool(
+        re.search(
+            "管理|防控|处理|怎么办|点搞|点做|防治|浇水|护理|打理|通风|灌溉",
+            CONVERTER.convert(question),
+        )
+    )
+
+
+def bm25(query, corpus, df, avg):
+    words = tokenize(query)
+    scores = []
+    for counts in corpus:
+        norm = 1.2 * (0.25 + 0.75 * sum(counts.values()) / avg)
+        val = 0
+        for word in words.keys() & counts.keys():
+            idf = math.log((len(corpus) + 1) / (df[word] + 0.5))
+            val += idf * counts[word] * 2.2 / (counts[word] + norm)
+        scores.append(val)
+    return np.array(scores) / max(max(scores), 1e-8)
 
 
 def scoring(question, code, use_e5):
     intent = "管理措施" if management(question) else "病斑鉴别特征"
     query = f"番茄{BANK[code]['name']} {intent} {question}"
-    words = tokenize(query)
-    scores = []
-    for counts in COUNTS:
-        norm = 1.2 * (0.25 + 0.75 * sum(counts.values()) / AVG)
-        val = 0
-        for word in words.keys() & counts.keys():
-            idf = math.log((len(DOCS) + 1) / (DF[word] + 0.5))
-            val += idf * counts[word] * 2.2 / (counts[word] + norm)
-        scores.append(val)
-    scores = np.array(scores) / max(max(scores), 1e-8)
+    scores = bm25(query, COUNTS, DF, AVG)
     if use_e5:
         vector = embedding("query: " + query)
         semantic = np.array([embedding("passage: " + d["text"]) @ vector for d in DOCS])
@@ -255,6 +264,8 @@ def consult(question, codes):
 def decision(pair, gap, threshold, selected, verified, observation=""):
     """Observations are supplied independently of any reference label."""
     if observation:
+        if observation == "unknown":
+            return "", "缺少可区分的细节"
         if observation in pair:
             return observation, "补充观察与候选相符"
         return "", "补充观察与前两项冲突"
@@ -277,6 +288,8 @@ def followup(pair, observation):
 
 
 def review(feature, question, blurred, threshold, observation=""):
+    from retrieval import lookup
+
     distances, order = rank(feature, blurred=blurred)
     ranking = [
         {"code": CLASSES[i], "name": BANK[CLASSES[i]]["name"], "distance": float(distances[0, i])}
@@ -284,7 +297,9 @@ def review(feature, question, blurred, threshold, observation=""):
     ]
     pair = tuple(item["code"] for item in ranking[:2])
     gap = ranking[1]["distance"] - ranking[0]["distance"]
-    query = question
+    wants_care = management(question)
+    # Resolve the two visual candidates first. Management needs separate evidence.
+    query = QUESTION if wants_care else question
     if observation in pair:
         query, answer, engine, matched = followup(pair, observation)
     else:
@@ -299,13 +314,26 @@ def review(feature, question, blurred, threshold, observation=""):
     normalized = CONVERTER.convert(question)
     if re.search("黄瓜|土豆|马铃薯|辣椒|水稻|玉米|葡萄|草莓|苹果|茄子|白菜", normalized):
         code, reason = "", "本模型仅适用于番茄叶片，请核对作物"
-    elif re.search("用药|药量|剂量|打药|农药|配比|倍液|几克|几毫升", normalized):
+    elif re.search("用药|药量|剂量|打药|农药|配比|倍液|几克|几毫升|什么药|咩药|喷药", normalized):
         code, reason = "", "资料不足以确定具体用药及剂量，请咨询当地植保人员"
-    elif not re.search(
+    elif not wants_care and not re.search(
         "病|番茄|西红柿|斑|区别|区分|特征|分辨|点睇|叶|管理|处理|防治|防控|浇水", normalized
     ):
         code, reason = "", "请询问番茄叶片的病斑、鉴别或管理问题"
+    blocked = reason.startswith(("本模型", "资料不足", "请询问"))
+    if code and any(
+        re.search(r"(?:没有|看不到|未见|冇|无|不是).{0,4}" + re.escape(clue), normalized)
+        for clue in BANK[code]["observations"]
+    ):
+        code, reason = "", "问题中含有对该特征的否定，请复查"
+    care = None
+    if wants_care and code:
+        care, method = lookup(question, code)
+        engine += " · 管理" + method
     return dict(
+        question=question,
+        care=care,
+        wants_care=wants_care,
         ranking=ranking,
         gap=gap,
         threshold=threshold,
@@ -317,5 +345,5 @@ def review(feature, question, blurred, threshold, observation=""):
         engine=engine,
         selected=selected,
         raw=answer["raw"],
-        blocked=reason.startswith(("本模型", "资料不足", "请询问")),
+        blocked=blocked,
     )

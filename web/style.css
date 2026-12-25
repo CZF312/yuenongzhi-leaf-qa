@@ -235,6 +235,13 @@ textarea {
 .answer #details {
   margin-bottom: 13px;
 }
+#care {
+  border-left: 3px solid #268264;
+  margin: 10px 0;
+  padding: 6px 12px;
+  background: #ffffffbf;
+  font-weight: 600;
+}
 .answer #details div {
   margin-top: 3px;
 }
