@@ -1,0 +1,677 @@
+{
+  "e5d66190d5acf13fd801a0690523836894f023425e458c8218d7c9614d0c9b1e": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n2. 细菌性斑点病 → 叶斑中心常会脱落，形成小孔。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉斑通常沒有同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      },
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑中心常会脱落，形成小孔。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.91692
+      }
+    ]
+  },
+  "35e4df8638f258578c7db5253000ee065fc19957d7623c6c5a4a6110d649dd62": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 早疫病 → 近地面的老叶起初会出现深色小斑。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"較大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      },
+      {
+        "kind": "detail",
+        "quote": "Initially, small dark spots form on older foliage near the ground.",
+        "zh": "近地面的老叶起初会出现深色小斑。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 近地面的老叶起初会出现深色小斑。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.92662
+      }
+    ]
+  },
+  "9fe84b0f31ae41a3f2b472b1f05431df69fa4077c6228d9ee00201080a3a6a1f": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 斑枯病 → 多个病斑后期可合并，造成较大面积的叶组织损伤。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      },
+      {
+        "kind": "detail",
+        "quote": "Eventually multiple spots on a single leaf will merge, leading to extensive destruction of leaf tissue.",
+        "zh": "多个病斑后期可合并，造成较大面积的叶组织损伤。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 多个病斑后期可合并，造成较大面积的叶组织损伤。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.89027
+      }
+    ]
+  },
+  "88387823e926a952b6712fe728bb75c60896d20a822fc49f6ecb2ad1cf22f8dd": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 叶霉病 → 叶片正面出现边界不清的淡黄绿色斑。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑對應的葉背見到橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      },
+      {
+        "kind": "detail",
+        "quote": "Pale greenish-yellow spots, usually less than 1/4 inch, with no definite margins, form on the upper sides of leaves.",
+        "zh": "叶片正面出现边界不清的淡黄绿色斑。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 叶片正面出现边界不清的淡黄绿色斑。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.94838
+      }
+    ]
+  },
+  "ca8227916d2eca127e37e2f9ca28122fe51c5321daae7383981c42d4a3a123ad": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n2. 晚疫病 → 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"濕度高時，受感染葉片等部位可能出現薄薄的白色粉狀物。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      },
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.86999
+      }
+    ]
+  },
+  "b8a4312db9b4408cd3dd21803af08c729cbf9aaa7af6421530807954ab349790": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉斑通常沒有同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      }
+    ]
+  },
+  "990b9de6d7825199d25bc2b4bcf6511fe34ebaa6cc2c4b90cd6abd8ee806f510": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"細菌性斑點病 → 叶斑通常沒有同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      }
+    ]
+  },
+  "70e2430cdcfc10fdafed9dc7c777514fb840e6ab7427d320335436a6a29473ba": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉斑通常沒有同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      }
+    ]
+  },
+  "37fa8fccc73c42ec79204d893809417ec676762784dc4039a461c110ee58cf53": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n2. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"細菌性斑点病 → 叶斑通常沒有同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      },
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      }
+    ]
+  },
+  "decf7238520c5d019225dc72e7219e8f9a71a17c61b4e3b556761a93c6a4475e": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"較大的病斑可见靶状同心輪紋。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      },
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      }
+    ]
+  },
+  "38239556c2ccb6a6a55c0f4cab147320e229f2e355d3d17e4746df7857047ded": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"較大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      }
+    ]
+  },
+  "fa233446bd8c4f739615d12dcb1d498aa0b41485267a76a74cc6ad07ae21eb7d": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"較大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      }
+    ]
+  },
+  "96e5a7d45dc4f4a29df5984ea99c1dd1cf07a7da2499cd74ffb5cd7300789ece": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 早疫病 → 较大的病斑可见靶状同心轮纹。\n2. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"較大的病斑可见靶状同心轮纹。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      },
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      }
+    ]
+  },
+  "d937564b2867a79d8c2b6a90631c88ac40042074d7fe88c3db89d7a0f6b500a1": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      },
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      }
+    ]
+  },
+  "c780b520d63a2a769e81f7cfaf26ba5861718e9db54d8d4c4b8fac81c0c379e6": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      }
+    ]
+  },
+  "5b07da7aaedf4f8bec558247626520b71a495b5ebfa97275434d84242f6a31c4": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      }
+    ]
+  },
+  "126c17af90bce835224faf958c48697fe831e18f7014c0f6d907da014b63aced": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n2. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"小斑点通常有灰白色中心和深色边缘。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      },
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      }
+    ]
+  },
+  "563504194d407a7c6f0b346b23e4a57ce63acbd7a39ffc93b8dd4cc11dfe5558": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑对应的葉背可见橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      },
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      }
+    ]
+  },
+  "4e2a97f52f85bfd6ef9c9cf28b724e47c683f1642d5cfe6aa8455946643920a3": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑对应的葉背可见橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      }
+    ]
+  },
+  "73be3a844b7fef481d6a683122fd9ffd7d7e35a1186de964495e3ae0e8071a7c": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑对应的葉背可见橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      }
+    ]
+  },
+  "e0a7eb16d12a67917872f65a519b5da22b72c10076f1bebdbce6e9c2800e773a": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n2. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"葉霉病 → 病斑对应的葉背可见橄欖綠色至褐色的绒狀霉層。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      },
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      }
+    ]
+  },
+  "e22c20c754aa358c02bd5abf845539d2890b94761226f4e98fc94e07f96776f3": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n2. 细菌性斑点病 → 叶斑通常没有同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"濕度高時，受感染叶片等部位可能出现薄薄的白色粉状物。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      },
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。",
+        "disease": "bacterial_spot",
+        "text": "番茄细菌性斑点病 病斑鉴别特征 叶斑通常没有同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "score": 0.97327
+      }
+    ]
+  },
+  "d1558e02f801946292e54e2eac42fd086a69cc34d3ef3530ab6b4a14b1ba0cc7": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n2. 早疫病 → 较大的病斑可见靶状同心轮纹。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"濕度高時，受感染叶片等部位可能出现薄薄的白色粉狀物。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      },
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。",
+        "disease": "early_blight",
+        "text": "番茄早疫病 病斑鉴别特征 较大的病斑可见靶状同心轮纹。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "score": 0.97142
+      }
+    ]
+  },
+  "3576ab0b75fffbd0ac19afe0b6f7d6eca795aa95abe8ee00e542ea2e96447bb3": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n2. 斑枯病 → 小斑点通常有灰白色中心和深色边缘。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"濕度高時，受感染叶片等部位可能出现薄薄的白色粉状物。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      },
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。",
+        "disease": "septoria_leaf_spot",
+        "text": "番茄斑枯病 病斑鉴别特征 小斑点通常有灰白色中心和深色边缘。",
+        "source": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+        "title": "Septoria Leaf Spot",
+        "score": 0.96594
+      }
+    ]
+  },
+  "d70ddaee83f220f39038704f51a8a419d8137759cfbfadab2df267dd944db07f": {
+    "prompt": "你是番茄叶病资料助手。候选资料按视觉相关性排列。仅从资料中选择一条最切题的依据，同等适合时优先第一条。输出 JSON，id 是序号，quote 必须完整照抄箭头右侧的一句话，保留标点，不能增加病名、解释或其他内容。\n问题：呢塊番茄葉有斑，最可能係咩病？仲要睇咩特徵？\n资料：\n1. 晚疫病 → 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。\n2. 叶霉病 → 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。\n/no_think",
+    "raw": "{\n  \"id\": 1,\n  \"quote\": \"濕度高時，受感染叶片等部位可能出现薄薄的白色粉状物。\"\n}",
+    "model": "qwen3-1.7b-local",
+    "evidence": [
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "disease": "late_blight",
+        "text": "番茄晚疫病 病斑鉴别特征 湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "score": 0.96877
+      },
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "disease": "leaf_mold",
+        "text": "番茄叶霉病 病斑鉴别特征 病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。",
+        "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+        "title": "Tomato leaf mold",
+        "score": 0.9681
+      }
+    ]
+  }
+}

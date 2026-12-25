@@ -1,0 +1,1329 @@
+{
+  "threshold": 0.08717486613856329,
+  "galleries": [
+    [
+      [
+        48,
+        96,
+        66,
+        54,
+        32
+      ],
+      [
+        139,
+        178,
+        101,
+        145,
+        173
+      ],
+      [
+        420,
+        488,
+        421,
+        422,
+        487
+      ],
+      [
+        335,
+        306,
+        302,
+        397,
+        364
+      ],
+      [
+        252,
+        216,
+        214,
+        231,
+        283
+      ]
+    ],
+    [
+      [
+        95,
+        61,
+        29,
+        89,
+        75
+      ],
+      [
+        141,
+        144,
+        189,
+        107,
+        122
+      ],
+      [
+        447,
+        427,
+        426,
+        405,
+        408
+      ],
+      [
+        391,
+        374,
+        388,
+        394,
+        368
+      ],
+      [
+        237,
+        207,
+        217,
+        226,
+        294
+      ]
+    ],
+    [
+      [
+        80,
+        13,
+        26,
+        46,
+        42
+      ],
+      [
+        133,
+        160,
+        161,
+        136,
+        143
+      ],
+      [
+        492,
+        442,
+        406,
+        465,
+        458
+      ],
+      [
+        376,
+        320,
+        359,
+        322,
+        370
+      ],
+      [
+        285,
+        233,
+        262,
+        274,
+        222
+      ]
+    ],
+    [
+      [
+        4,
+        1,
+        58,
+        51,
+        52
+      ],
+      [
+        115,
+        185,
+        154,
+        162,
+        106
+      ],
+      [
+        449,
+        455,
+        475,
+        473,
+        419
+      ],
+      [
+        379,
+        351,
+        346,
+        316,
+        363
+      ],
+      [
+        228,
+        284,
+        275,
+        260,
+        292
+      ]
+    ],
+    [
+      [
+        76,
+        86,
+        59,
+        24,
+        15
+      ],
+      [
+        199,
+        121,
+        181,
+        100,
+        159
+      ],
+      [
+        496,
+        452,
+        401,
+        462,
+        493
+      ],
+      [
+        304,
+        380,
+        323,
+        365,
+        331
+      ],
+      [
+        287,
+        249,
+        227,
+        267,
+        245
+      ]
+    ]
+  ],
+  "demo": {
+    "stable_right": 36,
+    "lost": 6,
+    "stable_wrong": 11,
+    "gained": 4,
+    "switched_wrong": 3
+  },
+  "changes": {
+    "stable_right": 545,
+    "stable_wrong": 282,
+    "switched_wrong": 59,
+    "lost": 60,
+    "gained": 54
+  },
+  "overall": {
+    "n": 2000,
+    "wrong_first": 796,
+    "top2_hits": 1570,
+    "top1": {
+      "correct": 1204,
+      "errors": 796,
+      "deferred": 0,
+      "propagated": 796,
+      "accuracy_answered": 0.602,
+      "coverage": 1.0,
+      "propagation": 1.0
+    },
+    "single": {
+      "correct": 1204,
+      "errors": 796,
+      "deferred": 0,
+      "propagated": 796,
+      "accuracy_answered": 0.602,
+      "coverage": 1.0,
+      "propagation": 1.0
+    },
+    "dual": {
+      "correct": 1204,
+      "errors": 796,
+      "deferred": 0,
+      "propagated": 796,
+      "accuracy_answered": 0.602,
+      "coverage": 1.0,
+      "propagation": 1.0
+    },
+    "quote": {
+      "correct": 1204,
+      "errors": 796,
+      "deferred": 0,
+      "propagated": 796,
+      "accuracy_answered": 0.602,
+      "coverage": 1.0,
+      "propagation": 1.0
+    },
+    "margin": {
+      "correct": 971,
+      "errors": 396,
+      "deferred": 633,
+      "propagated": 396,
+      "accuracy_answered": 0.7103145574250183,
+      "coverage": 0.6835,
+      "propagation": 0.49748743718592964
+    },
+    "joint": {
+      "correct": 971,
+      "errors": 396,
+      "deferred": 633,
+      "propagated": 396,
+      "accuracy_answered": 0.7103145574250183,
+      "coverage": 0.6835,
+      "propagation": 0.49748743718592964
+    },
+    "simulated": {
+      "correct": 1381,
+      "errors": 396,
+      "deferred": 223,
+      "propagated": 396,
+      "accuracy_answered": 0.7771525042205966,
+      "coverage": 0.8885,
+      "propagation": 0.49748743718592964
+    },
+    "second_turn": {
+      "correct": 1353,
+      "errors": 396,
+      "deferred": 251,
+      "propagated": 396,
+      "accuracy_answered": 0.7735849056603774,
+      "coverage": 0.8745,
+      "propagation": 0.49748743718592964
+    },
+    "noisy": {
+      "correct": 1292,
+      "errors": 432,
+      "deferred": 276,
+      "propagated": 416,
+      "accuracy_answered": 0.7494199535962877,
+      "coverage": 0.862,
+      "propagation": 0.5226130653266332
+    }
+  },
+  "noisy_leaf_count": 34,
+  "by_blur": [
+    {
+      "n": 1000,
+      "wrong_first": 395,
+      "top2_hits": 798,
+      "top1": {
+        "correct": 605,
+        "errors": 395,
+        "deferred": 0,
+        "propagated": 395,
+        "accuracy_answered": 0.605,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 605,
+        "errors": 395,
+        "deferred": 0,
+        "propagated": 395,
+        "accuracy_answered": 0.605,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 605,
+        "errors": 395,
+        "deferred": 0,
+        "propagated": 395,
+        "accuracy_answered": 0.605,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 605,
+        "errors": 395,
+        "deferred": 0,
+        "propagated": 395,
+        "accuracy_answered": 0.605,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 502,
+        "errors": 203,
+        "deferred": 295,
+        "propagated": 203,
+        "accuracy_answered": 0.7120567375886525,
+        "coverage": 0.705,
+        "propagation": 0.5139240506329114
+      },
+      "joint": {
+        "correct": 502,
+        "errors": 203,
+        "deferred": 295,
+        "propagated": 203,
+        "accuracy_answered": 0.7120567375886525,
+        "coverage": 0.705,
+        "propagation": 0.5139240506329114
+      },
+      "simulated": {
+        "correct": 698,
+        "errors": 203,
+        "deferred": 99,
+        "propagated": 203,
+        "accuracy_answered": 0.7746947835738068,
+        "coverage": 0.901,
+        "propagation": 0.5139240506329114
+      },
+      "second_turn": {
+        "correct": 683,
+        "errors": 203,
+        "deferred": 114,
+        "propagated": 203,
+        "accuracy_answered": 0.7708803611738149,
+        "coverage": 0.886,
+        "propagation": 0.5139240506329114
+      },
+      "noisy": {
+        "correct": 653,
+        "errors": 222,
+        "deferred": 125,
+        "propagated": 214,
+        "accuracy_answered": 0.7462857142857143,
+        "coverage": 0.875,
+        "propagation": 0.5417721518987342
+      }
+    },
+    {
+      "n": 1000,
+      "wrong_first": 401,
+      "top2_hits": 772,
+      "top1": {
+        "correct": 599,
+        "errors": 401,
+        "deferred": 0,
+        "propagated": 401,
+        "accuracy_answered": 0.599,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 599,
+        "errors": 401,
+        "deferred": 0,
+        "propagated": 401,
+        "accuracy_answered": 0.599,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 599,
+        "errors": 401,
+        "deferred": 0,
+        "propagated": 401,
+        "accuracy_answered": 0.599,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 599,
+        "errors": 401,
+        "deferred": 0,
+        "propagated": 401,
+        "accuracy_answered": 0.599,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 469,
+        "errors": 193,
+        "deferred": 338,
+        "propagated": 193,
+        "accuracy_answered": 0.7084592145015106,
+        "coverage": 0.662,
+        "propagation": 0.48129675810473815
+      },
+      "joint": {
+        "correct": 469,
+        "errors": 193,
+        "deferred": 338,
+        "propagated": 193,
+        "accuracy_answered": 0.7084592145015106,
+        "coverage": 0.662,
+        "propagation": 0.48129675810473815
+      },
+      "simulated": {
+        "correct": 683,
+        "errors": 193,
+        "deferred": 124,
+        "propagated": 193,
+        "accuracy_answered": 0.7796803652968036,
+        "coverage": 0.876,
+        "propagation": 0.48129675810473815
+      },
+      "second_turn": {
+        "correct": 670,
+        "errors": 193,
+        "deferred": 137,
+        "propagated": 193,
+        "accuracy_answered": 0.776361529548088,
+        "coverage": 0.863,
+        "propagation": 0.48129675810473815
+      },
+      "noisy": {
+        "correct": 639,
+        "errors": 210,
+        "deferred": 151,
+        "propagated": 202,
+        "accuracy_answered": 0.7526501766784452,
+        "coverage": 0.849,
+        "propagation": 0.5037406483790524
+      }
+    }
+  ],
+  "by_disease": {
+    "bacterial_spot": {
+      "n": 400,
+      "wrong_first": 129,
+      "top2_hits": 336,
+      "top1": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 230,
+        "errors": 60,
+        "deferred": 110,
+        "propagated": 60,
+        "accuracy_answered": 0.7931034482758621,
+        "coverage": 0.725,
+        "propagation": 0.46511627906976744
+      },
+      "joint": {
+        "correct": 230,
+        "errors": 60,
+        "deferred": 110,
+        "propagated": 60,
+        "accuracy_answered": 0.7931034482758621,
+        "coverage": 0.725,
+        "propagation": 0.46511627906976744
+      },
+      "simulated": {
+        "correct": 306,
+        "errors": 60,
+        "deferred": 34,
+        "propagated": 60,
+        "accuracy_answered": 0.8360655737704918,
+        "coverage": 0.915,
+        "propagation": 0.46511627906976744
+      },
+      "second_turn": {
+        "correct": 306,
+        "errors": 60,
+        "deferred": 34,
+        "propagated": 60,
+        "accuracy_answered": 0.8360655737704918,
+        "coverage": 0.915,
+        "propagation": 0.46511627906976744
+      },
+      "noisy": {
+        "correct": 297,
+        "errors": 67,
+        "deferred": 36,
+        "propagated": 63,
+        "accuracy_answered": 0.8159340659340659,
+        "coverage": 0.91,
+        "propagation": 0.4883720930232558
+      }
+    },
+    "early_blight": {
+      "n": 400,
+      "wrong_first": 266,
+      "top2_hits": 256,
+      "top1": {
+        "correct": 134,
+        "errors": 266,
+        "deferred": 0,
+        "propagated": 266,
+        "accuracy_answered": 0.335,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 134,
+        "errors": 266,
+        "deferred": 0,
+        "propagated": 266,
+        "accuracy_answered": 0.335,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 134,
+        "errors": 266,
+        "deferred": 0,
+        "propagated": 266,
+        "accuracy_answered": 0.335,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 134,
+        "errors": 266,
+        "deferred": 0,
+        "propagated": 266,
+        "accuracy_answered": 0.335,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 82,
+        "errors": 158,
+        "deferred": 160,
+        "propagated": 158,
+        "accuracy_answered": 0.3416666666666667,
+        "coverage": 0.6,
+        "propagation": 0.5939849624060151
+      },
+      "joint": {
+        "correct": 82,
+        "errors": 158,
+        "deferred": 160,
+        "propagated": 158,
+        "accuracy_answered": 0.3416666666666667,
+        "coverage": 0.6,
+        "propagation": 0.5939849624060151
+      },
+      "simulated": {
+        "correct": 177,
+        "errors": 158,
+        "deferred": 65,
+        "propagated": 158,
+        "accuracy_answered": 0.5283582089552239,
+        "coverage": 0.8375,
+        "propagation": 0.5939849624060151
+      },
+      "second_turn": {
+        "correct": 163,
+        "errors": 158,
+        "deferred": 79,
+        "propagated": 158,
+        "accuracy_answered": 0.5077881619937694,
+        "coverage": 0.8025,
+        "propagation": 0.5939849624060151
+      },
+      "noisy": {
+        "correct": 148,
+        "errors": 172,
+        "deferred": 80,
+        "propagated": 166,
+        "accuracy_answered": 0.4625,
+        "coverage": 0.8,
+        "propagation": 0.6240601503759399
+      }
+    },
+    "septoria_leaf_spot": {
+      "n": 400,
+      "wrong_first": 95,
+      "top2_hits": 349,
+      "top1": {
+        "correct": 305,
+        "errors": 95,
+        "deferred": 0,
+        "propagated": 95,
+        "accuracy_answered": 0.7625,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 305,
+        "errors": 95,
+        "deferred": 0,
+        "propagated": 95,
+        "accuracy_answered": 0.7625,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 305,
+        "errors": 95,
+        "deferred": 0,
+        "propagated": 95,
+        "accuracy_answered": 0.7625,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 305,
+        "errors": 95,
+        "deferred": 0,
+        "propagated": 95,
+        "accuracy_answered": 0.7625,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 258,
+        "errors": 41,
+        "deferred": 101,
+        "propagated": 41,
+        "accuracy_answered": 0.862876254180602,
+        "coverage": 0.7475,
+        "propagation": 0.43157894736842106
+      },
+      "joint": {
+        "correct": 258,
+        "errors": 41,
+        "deferred": 101,
+        "propagated": 41,
+        "accuracy_answered": 0.862876254180602,
+        "coverage": 0.7475,
+        "propagation": 0.43157894736842106
+      },
+      "simulated": {
+        "correct": 333,
+        "errors": 41,
+        "deferred": 26,
+        "propagated": 41,
+        "accuracy_answered": 0.8903743315508021,
+        "coverage": 0.935,
+        "propagation": 0.43157894736842106
+      },
+      "second_turn": {
+        "correct": 333,
+        "errors": 41,
+        "deferred": 26,
+        "propagated": 41,
+        "accuracy_answered": 0.8903743315508021,
+        "coverage": 0.935,
+        "propagation": 0.43157894736842106
+      },
+      "noisy": {
+        "correct": 330,
+        "errors": 43,
+        "deferred": 27,
+        "propagated": 43,
+        "accuracy_answered": 0.8847184986595175,
+        "coverage": 0.9325,
+        "propagation": 0.45263157894736844
+      }
+    },
+    "leaf_mold": {
+      "n": 400,
+      "wrong_first": 184,
+      "top2_hits": 295,
+      "top1": {
+        "correct": 216,
+        "errors": 184,
+        "deferred": 0,
+        "propagated": 184,
+        "accuracy_answered": 0.54,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 216,
+        "errors": 184,
+        "deferred": 0,
+        "propagated": 184,
+        "accuracy_answered": 0.54,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 216,
+        "errors": 184,
+        "deferred": 0,
+        "propagated": 184,
+        "accuracy_answered": 0.54,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 216,
+        "errors": 184,
+        "deferred": 0,
+        "propagated": 184,
+        "accuracy_answered": 0.54,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 162,
+        "errors": 84,
+        "deferred": 154,
+        "propagated": 84,
+        "accuracy_answered": 0.6585365853658537,
+        "coverage": 0.615,
+        "propagation": 0.45652173913043476
+      },
+      "joint": {
+        "correct": 162,
+        "errors": 84,
+        "deferred": 154,
+        "propagated": 84,
+        "accuracy_answered": 0.6585365853658537,
+        "coverage": 0.615,
+        "propagation": 0.45652173913043476
+      },
+      "simulated": {
+        "correct": 255,
+        "errors": 84,
+        "deferred": 61,
+        "propagated": 84,
+        "accuracy_answered": 0.7522123893805309,
+        "coverage": 0.8475,
+        "propagation": 0.45652173913043476
+      },
+      "second_turn": {
+        "correct": 255,
+        "errors": 84,
+        "deferred": 61,
+        "propagated": 84,
+        "accuracy_answered": 0.7522123893805309,
+        "coverage": 0.8475,
+        "propagation": 0.45652173913043476
+      },
+      "noisy": {
+        "correct": 232,
+        "errors": 97,
+        "deferred": 71,
+        "propagated": 91,
+        "accuracy_answered": 0.7051671732522796,
+        "coverage": 0.8225,
+        "propagation": 0.4945652173913043
+      }
+    },
+    "late_blight": {
+      "n": 400,
+      "wrong_first": 122,
+      "top2_hits": 334,
+      "top1": {
+        "correct": 278,
+        "errors": 122,
+        "deferred": 0,
+        "propagated": 122,
+        "accuracy_answered": 0.695,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 278,
+        "errors": 122,
+        "deferred": 0,
+        "propagated": 122,
+        "accuracy_answered": 0.695,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 278,
+        "errors": 122,
+        "deferred": 0,
+        "propagated": 122,
+        "accuracy_answered": 0.695,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 278,
+        "errors": 122,
+        "deferred": 0,
+        "propagated": 122,
+        "accuracy_answered": 0.695,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 239,
+        "errors": 53,
+        "deferred": 108,
+        "propagated": 53,
+        "accuracy_answered": 0.8184931506849316,
+        "coverage": 0.73,
+        "propagation": 0.4344262295081967
+      },
+      "joint": {
+        "correct": 239,
+        "errors": 53,
+        "deferred": 108,
+        "propagated": 53,
+        "accuracy_answered": 0.8184931506849316,
+        "coverage": 0.73,
+        "propagation": 0.4344262295081967
+      },
+      "simulated": {
+        "correct": 310,
+        "errors": 53,
+        "deferred": 37,
+        "propagated": 53,
+        "accuracy_answered": 0.8539944903581267,
+        "coverage": 0.9075,
+        "propagation": 0.4344262295081967
+      },
+      "second_turn": {
+        "correct": 296,
+        "errors": 53,
+        "deferred": 51,
+        "propagated": 53,
+        "accuracy_answered": 0.8481375358166189,
+        "coverage": 0.8725,
+        "propagation": 0.4344262295081967
+      },
+      "noisy": {
+        "correct": 285,
+        "errors": 53,
+        "deferred": 62,
+        "propagated": 53,
+        "accuracy_answered": 0.8431952662721893,
+        "coverage": 0.845,
+        "propagation": 0.4344262295081967
+      }
+    }
+  },
+  "by_gallery": [
+    {
+      "n": 400,
+      "wrong_first": 129,
+      "top2_hits": 338,
+      "top1": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 271,
+        "errors": 129,
+        "deferred": 0,
+        "propagated": 129,
+        "accuracy_answered": 0.6775,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 220,
+        "errors": 59,
+        "deferred": 121,
+        "propagated": 59,
+        "accuracy_answered": 0.7885304659498208,
+        "coverage": 0.6975,
+        "propagation": 0.4573643410852713
+      },
+      "joint": {
+        "correct": 220,
+        "errors": 59,
+        "deferred": 121,
+        "propagated": 59,
+        "accuracy_answered": 0.7885304659498208,
+        "coverage": 0.6975,
+        "propagation": 0.4573643410852713
+      },
+      "simulated": {
+        "correct": 303,
+        "errors": 59,
+        "deferred": 38,
+        "propagated": 59,
+        "accuracy_answered": 0.8370165745856354,
+        "coverage": 0.905,
+        "propagation": 0.4573643410852713
+      },
+      "second_turn": {
+        "correct": 299,
+        "errors": 59,
+        "deferred": 42,
+        "propagated": 59,
+        "accuracy_answered": 0.835195530726257,
+        "coverage": 0.895,
+        "propagation": 0.4573643410852713
+      },
+      "noisy": {
+        "correct": 285,
+        "errors": 66,
+        "deferred": 49,
+        "propagated": 63,
+        "accuracy_answered": 0.811965811965812,
+        "coverage": 0.8775,
+        "propagation": 0.4883720930232558
+      }
+    },
+    {
+      "n": 400,
+      "wrong_first": 134,
+      "top2_hits": 332,
+      "top1": {
+        "correct": 266,
+        "errors": 134,
+        "deferred": 0,
+        "propagated": 134,
+        "accuracy_answered": 0.665,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 266,
+        "errors": 134,
+        "deferred": 0,
+        "propagated": 134,
+        "accuracy_answered": 0.665,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 266,
+        "errors": 134,
+        "deferred": 0,
+        "propagated": 134,
+        "accuracy_answered": 0.665,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 266,
+        "errors": 134,
+        "deferred": 0,
+        "propagated": 134,
+        "accuracy_answered": 0.665,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 197,
+        "errors": 56,
+        "deferred": 147,
+        "propagated": 56,
+        "accuracy_answered": 0.7786561264822134,
+        "coverage": 0.6325,
+        "propagation": 0.417910447761194
+      },
+      "joint": {
+        "correct": 197,
+        "errors": 56,
+        "deferred": 147,
+        "propagated": 56,
+        "accuracy_answered": 0.7786561264822134,
+        "coverage": 0.6325,
+        "propagation": 0.417910447761194
+      },
+      "simulated": {
+        "correct": 305,
+        "errors": 56,
+        "deferred": 39,
+        "propagated": 56,
+        "accuracy_answered": 0.8448753462603878,
+        "coverage": 0.9025,
+        "propagation": 0.417910447761194
+      },
+      "second_turn": {
+        "correct": 303,
+        "errors": 56,
+        "deferred": 41,
+        "propagated": 56,
+        "accuracy_answered": 0.8440111420612814,
+        "coverage": 0.8975,
+        "propagation": 0.417910447761194
+      },
+      "noisy": {
+        "correct": 287,
+        "errors": 65,
+        "deferred": 48,
+        "propagated": 59,
+        "accuracy_answered": 0.8153409090909091,
+        "coverage": 0.88,
+        "propagation": 0.44029850746268656
+      }
+    },
+    {
+      "n": 400,
+      "wrong_first": 190,
+      "top2_hits": 267,
+      "top1": {
+        "correct": 210,
+        "errors": 190,
+        "deferred": 0,
+        "propagated": 190,
+        "accuracy_answered": 0.525,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 210,
+        "errors": 190,
+        "deferred": 0,
+        "propagated": 190,
+        "accuracy_answered": 0.525,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 210,
+        "errors": 190,
+        "deferred": 0,
+        "propagated": 190,
+        "accuracy_answered": 0.525,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 210,
+        "errors": 190,
+        "deferred": 0,
+        "propagated": 190,
+        "accuracy_answered": 0.525,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 182,
+        "errors": 99,
+        "deferred": 119,
+        "propagated": 99,
+        "accuracy_answered": 0.6476868327402135,
+        "coverage": 0.7025,
+        "propagation": 0.5210526315789473
+      },
+      "joint": {
+        "correct": 182,
+        "errors": 99,
+        "deferred": 119,
+        "propagated": 99,
+        "accuracy_answered": 0.6476868327402135,
+        "coverage": 0.7025,
+        "propagation": 0.5210526315789473
+      },
+      "simulated": {
+        "correct": 236,
+        "errors": 99,
+        "deferred": 65,
+        "propagated": 99,
+        "accuracy_answered": 0.7044776119402985,
+        "coverage": 0.8375,
+        "propagation": 0.5210526315789473
+      },
+      "second_turn": {
+        "correct": 232,
+        "errors": 99,
+        "deferred": 69,
+        "propagated": 99,
+        "accuracy_answered": 0.7009063444108762,
+        "coverage": 0.8275,
+        "propagation": 0.5210526315789473
+      },
+      "noisy": {
+        "correct": 224,
+        "errors": 107,
+        "deferred": 69,
+        "propagated": 105,
+        "accuracy_answered": 0.676737160120846,
+        "coverage": 0.8275,
+        "propagation": 0.5526315789473685
+      }
+    },
+    {
+      "n": 400,
+      "wrong_first": 157,
+      "top2_hits": 334,
+      "top1": {
+        "correct": 243,
+        "errors": 157,
+        "deferred": 0,
+        "propagated": 157,
+        "accuracy_answered": 0.6075,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 243,
+        "errors": 157,
+        "deferred": 0,
+        "propagated": 157,
+        "accuracy_answered": 0.6075,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 243,
+        "errors": 157,
+        "deferred": 0,
+        "propagated": 157,
+        "accuracy_answered": 0.6075,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 243,
+        "errors": 157,
+        "deferred": 0,
+        "propagated": 157,
+        "accuracy_answered": 0.6075,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 196,
+        "errors": 79,
+        "deferred": 125,
+        "propagated": 79,
+        "accuracy_answered": 0.7127272727272728,
+        "coverage": 0.6875,
+        "propagation": 0.5031847133757962
+      },
+      "joint": {
+        "correct": 196,
+        "errors": 79,
+        "deferred": 125,
+        "propagated": 79,
+        "accuracy_answered": 0.7127272727272728,
+        "coverage": 0.6875,
+        "propagation": 0.5031847133757962
+      },
+      "simulated": {
+        "correct": 288,
+        "errors": 79,
+        "deferred": 33,
+        "propagated": 79,
+        "accuracy_answered": 0.784741144414169,
+        "coverage": 0.9175,
+        "propagation": 0.5031847133757962
+      },
+      "second_turn": {
+        "correct": 283,
+        "errors": 79,
+        "deferred": 38,
+        "propagated": 79,
+        "accuracy_answered": 0.7817679558011049,
+        "coverage": 0.905,
+        "propagation": 0.5031847133757962
+      },
+      "noisy": {
+        "correct": 271,
+        "errors": 85,
+        "deferred": 44,
+        "propagated": 82,
+        "accuracy_answered": 0.7612359550561798,
+        "coverage": 0.89,
+        "propagation": 0.5222929936305732
+      }
+    },
+    {
+      "n": 400,
+      "wrong_first": 186,
+      "top2_hits": 299,
+      "top1": {
+        "correct": 214,
+        "errors": 186,
+        "deferred": 0,
+        "propagated": 186,
+        "accuracy_answered": 0.535,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "single": {
+        "correct": 214,
+        "errors": 186,
+        "deferred": 0,
+        "propagated": 186,
+        "accuracy_answered": 0.535,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "dual": {
+        "correct": 214,
+        "errors": 186,
+        "deferred": 0,
+        "propagated": 186,
+        "accuracy_answered": 0.535,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "quote": {
+        "correct": 214,
+        "errors": 186,
+        "deferred": 0,
+        "propagated": 186,
+        "accuracy_answered": 0.535,
+        "coverage": 1.0,
+        "propagation": 1.0
+      },
+      "margin": {
+        "correct": 176,
+        "errors": 103,
+        "deferred": 121,
+        "propagated": 103,
+        "accuracy_answered": 0.6308243727598566,
+        "coverage": 0.6975,
+        "propagation": 0.553763440860215
+      },
+      "joint": {
+        "correct": 176,
+        "errors": 103,
+        "deferred": 121,
+        "propagated": 103,
+        "accuracy_answered": 0.6308243727598566,
+        "coverage": 0.6975,
+        "propagation": 0.553763440860215
+      },
+      "simulated": {
+        "correct": 249,
+        "errors": 103,
+        "deferred": 48,
+        "propagated": 103,
+        "accuracy_answered": 0.7073863636363636,
+        "coverage": 0.88,
+        "propagation": 0.553763440860215
+      },
+      "second_turn": {
+        "correct": 236,
+        "errors": 103,
+        "deferred": 61,
+        "propagated": 103,
+        "accuracy_answered": 0.696165191740413,
+        "coverage": 0.8475,
+        "propagation": 0.553763440860215
+      },
+      "noisy": {
+        "correct": 225,
+        "errors": 109,
+        "deferred": 66,
+        "propagated": 107,
+        "accuracy_answered": 0.6736526946107785,
+        "coverage": 0.835,
+        "propagation": 0.5752688172043011
+      }
+    }
+  ]
+}

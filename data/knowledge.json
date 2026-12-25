@@ -1,0 +1,148 @@
+{
+  "early_blight": {
+    "name": "早疫病",
+    "crop": "番茄",
+    "publisher": "明尼苏达大学推广部",
+    "title": "Early blight in tomato and potato",
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+    "observations": [
+      "同心轮纹",
+      "同心圈",
+      "靶状轮纹"
+    ],
+    "facts": [
+      {
+        "kind": "sign",
+        "quote": "Larger spots have target-like concentric rings.",
+        "zh": "较大的病斑可见靶状同心轮纹。"
+      },
+      {
+        "kind": "detail",
+        "quote": "Initially, small dark spots form on older foliage near the ground.",
+        "zh": "近地面的老叶起初会出现深色小斑。"
+      },
+      {
+        "kind": "care",
+        "quote": "Water at the base of each plant, using drip irrigation, a soaker hose, or careful hand watering.",
+        "zh": "从植株基部给水，可用滴灌、渗水管或小心水浇。"
+      }
+    ]
+  },
+  "late_blight": {
+    "name": "晚疫病",
+    "crop": "番茄",
+    "publisher": "明尼苏达大学推广部",
+    "title": "Late blight of tomato and potato",
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+    "observations": [
+      "灰绿色边缘",
+      "灰绿边",
+      "深褐色大斑",
+      "白色粉状物"
+    ],
+    "facts": [
+      {
+        "kind": "sign",
+        "quote": "Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins.",
+        "zh": "叶片可见灰绿色边缘的深褐色大斑，病斑可越过主叶脉。"
+      },
+      {
+        "kind": "detail",
+        "quote": "In high humidity, thin, powdery white fungal growth appears on infected leaves, tomato fruit and stems.",
+        "zh": "湿度高时，受感染叶片等部位可能出现薄薄的白色粉状物。"
+      },
+      {
+        "kind": "care",
+        "quote": "Scout tomatoes regularly and remove diseased leaves.",
+        "zh": "定期巡视番茄植株并清除病叶。"
+      }
+    ]
+  },
+  "bacterial_spot": {
+    "name": "细菌性斑点病",
+    "crop": "番茄",
+    "publisher": "明尼苏达大学推广部",
+    "title": "Bacterial spot of tomato and pepper",
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+    "observations": [
+      "中心脱落",
+      "穿孔",
+      "小孔"
+    ],
+    "facts": [
+      {
+        "kind": "sign",
+        "quote": "The center of the leaf spots often falls out, resulting in small holes.",
+        "zh": "叶斑中心常会脱落，形成小孔。"
+      },
+      {
+        "kind": "detail",
+        "quote": "The leaf spots do not contain concentric rings",
+        "zh": "叶斑通常没有同心轮纹。"
+      },
+      {
+        "kind": "care",
+        "quote": "Keep tomato leaves as dry as possible. Water with drip irrigation or a soaker hose.",
+        "zh": "尽量保持番茄叶片干燥，可用滴灌或渗水管。"
+      }
+    ]
+  },
+  "leaf_mold": {
+    "name": "叶霉病",
+    "crop": "番茄",
+    "publisher": "明尼苏达大学推广部",
+    "title": "Tomato leaf mold",
+    "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+    "observations": [
+      "绒状霉层",
+      "橄榄绿色",
+      "绒毛状霉"
+    ],
+    "facts": [
+      {
+        "kind": "sign",
+        "quote": "Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.",
+        "zh": "病斑对应的叶背可见橄榄绿色至褐色的绒状霉层。"
+      },
+      {
+        "kind": "detail",
+        "quote": "Pale greenish-yellow spots, usually less than 1/4 inch, with no definite margins, form on the upper sides of leaves.",
+        "zh": "叶片正面出现边界不清的淡黄绿色斑。"
+      },
+      {
+        "kind": "care",
+        "quote": "Circulate air in greenhouses or tunnels with vents and fans and by rolling up high tunnel sides to reduce humidity around plants.",
+        "zh": "温室可开通风口、使用风机，降低植株周围的湿度。"
+      }
+    ]
+  },
+  "septoria_leaf_spot": {
+    "name": "斑枯病",
+    "crop": "番茄",
+    "publisher": "威斯康星大学麦迪逊分校",
+    "title": "Septoria Leaf Spot",
+    "url": "https://hort.extension.wisc.edu/articles/septoria-leaf-spot/",
+    "observations": [
+      "灰白色中心",
+      "灰白中心",
+      "中间灰白"
+    ],
+    "facts": [
+      {
+        "kind": "sign",
+        "quote": "These spots typically have a whitish center and a dark border.",
+        "zh": "小斑点通常有灰白色中心和深色边缘。"
+      },
+      {
+        "kind": "detail",
+        "quote": "Eventually multiple spots on a single leaf will merge, leading to extensive destruction of leaf tissue.",
+        "zh": "多个病斑后期可合并，造成较大面积的叶组织损伤。"
+      },
+      {
+        "kind": "care",
+        "quote": "Thinning of whole plants or removal of selected branches from individual plants may slow the disease by increasing airflow",
+        "zh": "适当疏株或选择性疏枝可改善通风，可能减缓病情。"
+      }
+    ]
+  }
+}

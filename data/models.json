@@ -1,0 +1,26 @@
+[
+  {
+    "path": "qwen3-1.7b-q4.gguf",
+    "url": "https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF/resolve/main/Qwen_Qwen3-1.7B-Q4_K_M.gguf",
+    "sha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",
+    "bytes": 1282439584
+  },
+  {
+    "path": "e5/model.onnx",
+    "url": "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model_quantized.onnx",
+    "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "bytes": 118308185
+  },
+  {
+    "path": "e5/tokenizer.json",
+    "url": "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json",
+    "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "bytes": 17082730
+  },
+  {
+    "path": "llama.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13361/llama-b13361-bin-win-cpu-x64.zip",
+    "sha256": "1f5697de2e5a40aedc7ac3397603e1ff48babf8ee0e9fdabbb48155e68ba30dd",
+    "bytes": 27350584
+  }
+]

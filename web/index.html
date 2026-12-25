@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>粤农知 · 番茄叶片问答</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand"><i></i>粤农知 <small>番茄叶片研究室</small></div>
+        <button id="home" class="on">叶片问答</button
+        ><button id="lab">实验结果</button>
+      </nav>
+    </header>
+    <main id="workspace">
+      <section class="panel inputs">
+        <div class="line">
+          <h2>待识别叶片</h2>
+          <button id="gallery">更换样本 ↗</button>
+        </div>
+        <div class="image">
+          <img id="photo" alt="选中的番茄叶片" /><span id="num"></span
+          ><label
+            >＋ 上传照片<input
+              id="file"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+          /></label>
+        </div>
+        <div class="line">
+          <h3>每类参考图</h3>
+          <small>固定待识别照片</small>
+        </div>
+        <div class="switch">
+          <button class="on" id="clear">5 张清晰</button
+          ><button id="blur">第 5 张模糊</button>
+        </div>
+        <h3><label for="question">粤语 / 普通话提问</label></h3>
+        <textarea id="question" rows="2" maxlength="180"></textarea>
+        <div class="line">
+          <button id="reset">恢复示例问题</button
+          ><button class="primary" id="submit">分析叶片　→</button>
+        </div>
+      </section>
+      <section id="right" aria-live="polite">
+        <p id="notice">正在载入特征与资料…</p>
+        <div id="out" hidden>
+          <div class="panel answer">
+            <div class="line">
+              <h3 id="status">鉴别结果</h3>
+              <small id="reason"></small>
+            </div>
+            <h1 id="answer"></h1>
+            <div id="details"></div>
+            <h3>你还观察到了什么？</h3>
+            <div class="choices" id="options"></div>
+            <button id="reveal">查看样本标签</button><span id="truth"></span>
+          </div>
+          <div class="panel compare">
+            <div class="line">
+              <h2>图像候选</h2>
+              <small>校准距离越小，排名越靠前</small>
+            </div>
+            <div id="ranks"></div>
+            <div id="distance"></div>
+          </div>
+          <div class="panel sources">
+            <div class="line">
+              <h2>资料与引文</h2>
+              <small id="engine"></small>
+            </div>
+            <div id="citations"></div>
+            <details>
+              <summary id="audit"></summary>
+              <pre id="raw"></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="results" hidden>
+      <section class="panel">
+        <div class="line">
+          <h1>视觉误判如何传到回答中？</h1>
+          <button id="back">返回问答 →</button>
+        </div>
+        <p>
+          PlantVillage · 200 张测试叶片 × 5 套参考图库 × 2
+          种清晰度。每次判断只记录一个病名，或暂缓作答。
+        </p>
+        <div class="legend"><b>答对</b><b>答错</b><b>暂缓</b></div>
+        <div id="bars"></div>
+        <p class="note">
+          追问使用按标签构造的典型症状。带噪组中有 34
+          张叶片的提示被替换成其他类别特征。
+        </p>
+      </section>
+      <section class="panel">
+        <h2>按真实病害查看首轮结果</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>类别</th>
+                <th>直接首选答对</th>
+                <th>核验后答对</th>
+                <th>答错</th>
+                <th>暂缓</th>
+                <th>已答准确率</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          每类 400
+          条。重复使用同一张叶片的结果按配对记录统计。模型只在五种已知病害中排序。
+        </p>
+      </section>
+    </main>
+    <dialog id="picker">
+      <div class="line">
+        <h2>选择番茄叶片</h2>
+        <button id="close">关闭 ×</button>
+      </div>
+      <div id="grid"></div>
+    </dialog>
+    <footer>
+      PlantVillage 图像 ·
+      仅供五类病害的教学鉴别，健康叶与其他病害也会被排入这五类。
+    </footer>
+  </body>
+</html>
