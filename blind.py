@@ -2,11 +2,13 @@
 
 import argparse
 import csv
+import json
 from collections import Counter, defaultdict
 from pathlib import Path
 import random
 
 from conflicts import signs
+from evaluate import summarize
 from leaf import BANK, ROOT, X, followup
 from retrieval import CORPUS
 from stress import LOW
@@ -119,6 +121,7 @@ def replay_observations(path):
     ids = image_ids()
     clues = {item["observations"][0]: code for code, item in BANK.items()}
     labels = {}
+    observations = Counter()
     for row in read(path):
         idx = row["编号"]
         if idx not in ids:
@@ -128,25 +131,51 @@ def replay_observations(path):
         if value not in ("看不清", "均未见") and not parts.issubset(clues):
             raise ValueError(f"{idx} 缺少观察或用词不在选项中")
         labels[str(ids.pop(idx))] = clues.get(value, "")
+        observations[value] += 1
     if ids:
         raise ValueError(f"缺少 {len(ids)} 张叶片的观察")
-    counts = Counter()
-    for row in read(ROOT / "results/test.csv"):
-        answer = row["joint"]
+    rows = read(ROOT / "results/test.csv")
+    flow = Counter()
+    for row in rows:
+        row["direct"] = row["checked"] = row["joint"]
+        if row["joint"]:
+            continue
         pair = row["top1"], row["top2"]
         clue = labels[row["image"]]
-        if not answer and clue in pair and followup(pair, clue)[3]:
-            answer = clue
-        if not answer:
-            counts["暂缓"] += 1
+        if not clue:
+            flow["无单一线索"] += 1
+        elif clue not in pair:
+            flow["不在前二"] += 1
         else:
-            counts["答对" if answer == row["truth"] else "答错"] += 1
-    print("单一明确观察叶片数", sum(bool(x) for x in labels.values()), dict(counts))
+            row["direct"] = clue
+            if followup(pair, clue)[3]:
+                row["checked"] = clue
+                flow["通过核验"] += 1
+            else:
+                flow["未通过核验"] += 1
+    added = [r for r in rows if r["checked"] and not r["joint"]]
+    return {
+        "观察分布": observations,
+        "单一明确观察叶片数": sum(bool(x) for x in labels.values()),
+        "首轮暂缓去向": flow,
+        "核验新增作答涉及叶片数": len({r["image"] for r in added}),
+        "核验新增作答中纠正错误首选": sum(r["top1"] != r["truth"] == r["checked"] for r in added),
+        "策略": summarize(rows, ("joint", "direct", "checked")),
+    }
+
+
+def tally(total, row):
+    total["总题数"] += 1
+    total[row["综合等级"]] += 1
+    for k in RATINGS[1:5]:
+        if row[k] == "1":
+            total[k] += 1
 
 
 def score(groups, path):
     pending = set(groups)
-    counts = defaultdict(Counter)
+    unique = defaultdict(Counter)
+    counts = defaultdict(dict)
     for row in read(path):
         idx = row["编号"]
         if idx not in pending or tuple(row[k] for k in FIELDS[1:]) != groups[idx][0]:
@@ -160,17 +189,26 @@ def score(groups, path):
             applies = deferred == (k == "暂缓恰当")
             if row[k] not in (["0", "1"] if applies else ["", "NA"]):
                 raise ValueError(f"{idx} 请检查 {k}")
+        tally(unique["合计"], row)
+        tally(unique[row["任务"]], row)
         for _, _, setting, mode in groups[idx][1]:
-            total = counts[setting, mode]
-            total["总题数"] += 1
-            total[grade] += 1
-            for k in RATINGS[1:5]:
-                if row[k] == "1":
-                    total[k] += 1
+            tally(counts[setting].setdefault(mode, Counter()), row)
     if pending:
         raise ValueError(f"缺少 {len(pending)} 条评分")
-    for key, values in sorted(counts.items()):
-        print(*key, dict(values))
+    return {"去重题面": unique, "原实验分组": counts}
+
+
+def report():
+    submitted = FOLDER / "submitted"
+    result = {
+        "叶片观察": replay_observations(submitted / "observations.csv"),
+        "文本评分": score(pool(), submitted / "ratings.csv"),
+    }
+    dest = ROOT / "results/blind.json"
+    temp = dest.with_suffix(".tmp")
+    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
+    temp.replace(dest)
+    print(dest)
 
 
 if __name__ == "__main__":
@@ -179,12 +217,15 @@ if __name__ == "__main__":
     options.add_argument("--score", type=Path)
     options.add_argument("--photos", nargs=2, type=Path, metavar=("INDEX", "DIRECTORY"))
     options.add_argument("--observations", type=Path)
+    options.add_argument("--report", action="store_true")
     args = parser.parse_args()
-    if args.score:
-        score(pool(), args.score)
+    if args.report:
+        report()
+    elif args.score:
+        print(json.dumps(score(pool(), args.score), ensure_ascii=False, indent=2))
     elif args.photos:
         prepare_photos(*args.photos)
     elif args.observations:
-        replay_observations(args.observations)
+        print(json.dumps(replay_observations(args.observations), ensure_ascii=False, indent=2))
     else:
         export(pool())

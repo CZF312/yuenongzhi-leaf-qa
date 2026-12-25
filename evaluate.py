@@ -109,14 +109,14 @@ def interventions(row, threshold, noise):
             row[label] = observation
 
 
-def summarize(rows):
+def summarize(rows, strategies=STRATEGIES):
     wrong = sum(r["top1"] != r["truth"] for r in rows)
     result = {
         "n": len(rows),
         "wrong_first": wrong,
         "top2_hits": sum(r["truth"] in (r["top1"], r["top2"]) for r in rows),
     }
-    for name in STRATEGIES:
+    for name in strategies:
         answered = sum(bool(r[name]) for r in rows)
         correct = sum(r[name] == r["truth"] for r in rows)
         propagated = sum(r[name] == r["top1"] != r["truth"] for r in rows)
