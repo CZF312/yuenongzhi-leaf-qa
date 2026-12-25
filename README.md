@@ -20,6 +20,7 @@ py -3 -X utf8 -B server.py --open
 ```powershell
 py -3 -X utf8 -B evaluate.py
 py -3 -X utf8 -B challenge.py
+py -3 -X utf8 -B audit.py
 ```
 
 `evaluate.py` 用固定种子 20261225 排除课堂图库的 85 个叶片组，从剩余每类 83 张中抽 25 张组成 5 套不重叠的 5-shot 图库、18 张做验证、40 张做测试。两种图库条件均保留原始查询图。验证距离差的第 30 百分位为主阈值。`results/validation.csv`、`test.csv`、`demo.csv` 和 `summary.json` 分别记录验证集、测试集、演示组与汇总。`test.csv` 的首轮哈希可查 `data/qwen.json`。相同模型输入只生成一次，2,000 行对应 200 张图片，固定问题共 25 种首轮提示。测试标签仅用于统计和单列的模拟观察。
@@ -44,3 +45,5 @@ py -3 -X utf8 -B challenge.py
 - `web/leaves` 含 60 张重新编号的 PlantVillage 番茄叶原始 JPEG。David P. Hughes 与 Marcel Salathé，[数据来源](https://github.com/spMohanty/PlantVillage-Dataset)，[许可 CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。
 - 课堂报告三提供早疫病、晚疫病来源线索，课堂报告五提供粤语农技检索、引文核对思路和本机模型环境。期末版本在 `data/knowledge.json` 中列出五类的 15 条证据，每条保存来源、英文摘录与中文释义。来源为明尼苏达大学推广部及威斯康星大学麦迪逊分校。中文核验比较的是资料译句，英文原文供人工查阅。
 - 本次新增五类病害与资料的映射、双候选检索、拒答和追问、图文界面、独立分组的配对实验和次序对照。在本地测试的环境为 Windows、Python 3.13.1、NumPy 2.2.4、ONNX Runtime 1.32.0、Pillow 13.0.0、tokenizers 0.22.2。
+
+`audit.py` 从配对 CSV 复算距离阈值曲线。它使用种子 641，按 200 个查询叶片整体重采样 10,000 次，每次保留同一叶片的五套图库对照，输出净准确率差与改判率的百分位区间。区间以图库和模型固定为条件。
