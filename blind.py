@@ -1,4 +1,4 @@
-"""Export blinded response sheets and validate one completed copy at a time."""
+"""Export blinded sheets, replay each reviewer and compare paired judgments."""
 
 import argparse
 import csv
@@ -198,17 +198,75 @@ def score(groups, path):
     return {"去重题面": unique, "原实验分组": counts}
 
 
-def report():
-    submitted = FOLDER / "submitted"
-    result = {
-        "叶片观察": replay_observations(submitted / "observations.csv"),
-        "文本评分": score(pool(), submitted / "ratings.csv"),
+def agreement(pairs):
+    """Unweighted Cohen's kappa for paired, nominal judgments, keyed by item ID."""
+    n = len(pairs)
+    first = Counter(a for a, _ in pairs.values())
+    second = Counter(b for _, b in pairs.values())
+    matrix = defaultdict(Counter)
+    differences = []
+    for idx, (a, b) in pairs.items():
+        matrix[a][b] += 1
+        if a != b:
+            differences.append(idx)
+    matches = n - len(differences)
+    expected = sum(first[k] * second[k] for k in first)
+    denominator = n * n - expected
+    return {
+        "配对数": n,
+        "一致数": matches,
+        "一致率": matches / n if n else None,
+        "期望一致率": expected / (n * n) if n else None,
+        "kappa": (matches * n - expected) / denominator if denominator else None,
+        "交叉表（行甲列乙）": matrix,
+        "分歧编号": sorted(differences),
     }
-    dest = ROOT / "results/blind.json"
-    temp = dest.with_suffix(".tmp")
-    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
-    temp.replace(dest)
-    print(dest)
+
+
+def observation_key(value):
+    """A multi-select answer is one unordered combination per photograph."""
+    return "、".join(sorted({part.strip() for part in value.split("、")}))
+
+
+def compare(first, second):
+    # Both sets have passed the ID, question and field validation in report().
+    result = {}
+    for filename, fields in [("observations.csv", ["观察"]), ("ratings.csv", RATINGS[:-1])]:
+        second_rows = {r["编号"]: r for r in read(second / filename)}
+        first_rows = read(first / filename)
+        for field in fields:
+            pairs = {}
+            for row in first_rows:
+                idx = row["编号"]
+                left, right = row[field].strip(), second_rows[idx][field].strip()
+                if field == "观察":
+                    left, right = observation_key(left), observation_key(right)
+                elif left in ("", "NA") and right in ("", "NA"):
+                    continue
+                pairs[idx] = (left, right)
+            result[field] = agreement(pairs)
+            if field == "综合等级":
+                result["已答项等级"] = agreement({i: p for i, p in pairs.items() if p[0] != "O"})
+    return result
+
+
+def report():
+    first = FOLDER / "submitted"
+    second = FOLDER / "submitted_b"
+    groups = pool()
+    reports = {}
+    for folder, name in [(first, "blind.json"), (second, "blind_b.json")]:
+        reports[name] = {
+            "叶片观察": replay_observations(folder / "observations.csv"),
+            "文本评分": score(groups, folder / "ratings.csv"),
+        }
+    reports["agreement.json"] = compare(first, second)
+    for name, result in reports.items():
+        dest = ROOT / "results" / name
+        temp = dest.with_suffix(".tmp")
+        temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
+        temp.replace(dest)
+        print(dest)
 
 
 if __name__ == "__main__":
