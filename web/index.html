@@ -1,93 +1,110 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <title>粤农知 · 番茄叶片问答</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f7ed" />
+    <meta name="description" content="对照番茄叶片的病斑特征，查阅五种常见病害的鉴别资料和管理措施。" />
+    <link rel="icon" href="brand.svg" />
+    <title>粤农知 · 番茄叶片问诊</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
   </head>
   <body>
     <header>
-      <nav>
-        <div class="brand"><i></i>粤农知 <small>番茄叶片研究室</small></div>
-        <button id="home" class="on">叶片问答</button
-        ><button id="lab">实验结果</button>
+      <nav class="wrap" aria-label="主导航">
+        <a class="brand" href="#home"><img src="brand.svg" alt="" />粤农知</a>
+        <div class="tabs">
+          <a id="home" href="#home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#scan"/></svg> 叶片问诊</a>
+          <a id="atlas" href="#atlas"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg> 病害图鉴</a>
+          <a id="lab" href="#lab"><svg class="icon" aria-hidden="true"><use href="icons.svg#graph"/></svg> 实验数据</a>
+        </div>
+        <div class="tools">
+          <button id="help" aria-label="使用指南"><svg class="icon" aria-hidden="true"><use href="icons.svg#help"/></svg> <span>使用指南</span></button>
+          <a href="https://github.com/CZF312/yuenongzhi-leaf-qa" target="_blank" rel="noopener" aria-label="在 GitHub 查看源代码" title="GitHub 源代码">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.38.97.1-.74.4-1.25.73-1.54-2.57-.3-5.28-1.29-5.28-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.2a11.13 11.13 0 0 1 5.8 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.15c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+          </a>
+        </div>
       </nav>
     </header>
-    <main id="workspace">
-      <section class="panel inputs">
+    <section class="mast">
+      <div class="wrap">
+        <h1 id="title">番茄叶片问诊</h1>
+        <p id="subtitle">上传照片或选择样本，结合病斑特征辨别常见病害。</p>
+      </div>
+    </section>
+    <main id="workspace" class="wrap">
+      <section class="panel inputs" aria-labelledby="photo-title">
         <div class="line">
-          <h2>待识别叶片</h2>
-          <button id="gallery">更换样本 ↗</button>
+          <h2 id="photo-title"><svg class="icon" aria-hidden="true"><use href="icons.svg#picture"/></svg> 叶片照片</h2>
+          <label class="upload"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg> 上传照片
+            <input id="file" type="file" accept="image/jpeg,image/png,image/webp" />
+          </label>
         </div>
-        <div class="image">
-          <img id="photo" alt="选中的番茄叶片" /><span id="num"></span
-          ><label
-            >＋ 上传照片<input
-              id="file"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-          /></label>
+        <div class="viewer">
+          <div class="image">
+            <button id="expand" aria-label="放大查看原图">
+              <img id="photo" alt="选中的番茄叶片" />
+              <span><svg class="icon" aria-hidden="true"><use href="icons.svg#expand"/></svg></span>
+            </button>
+            <div class="image-info">
+              <span id="num"></span>
+              <button id="reveal"><svg class="icon" aria-hidden="true"><use href="icons.svg#eye"/></svg> 查看标签</button><span id="truth" hidden></span>
+            </div>
+          </div>
+          <div id="strip" aria-label="快速选择样本">
+            <button id="gallery" aria-label="打开全部样本"><svg class="icon" aria-hidden="true"><use href="icons.svg#grid"/></svg> 样本库</button>
+          </div>
         </div>
-        <div class="line">
-          <h3>每类参考图</h3>
-          <small>固定待识别照片</small>
-        </div>
-        <div class="switch">
-          <button class="on" id="clear">5 张清晰</button
-          ><button id="blur">第 5 张模糊</button>
-        </div>
-        <h3><label for="question">粤语 / 普通话提问</label></h3>
-        <textarea id="question" rows="2" maxlength="180"></textarea>
-        <div class="line">
-          <button id="reset">鉴别示例</button
-          ><button id="manage">管理示例</button
-          ><button class="primary" id="submit">分析叶片　→</button>
+        <div class="line references">
+          <button id="settings" aria-label="参考图库说明">参考图库 <svg class="icon" aria-hidden="true"><use href="icons.svg#info"/></svg></button>
+          <div class="switch" role="group" aria-label="每类参考图清晰度">
+            <button id="clear" aria-pressed="true">5 张清晰</button>
+            <button id="blur" aria-pressed="false">第 5 张模糊</button>
+          </div>
         </div>
       </section>
-      <section id="right" aria-live="polite">
-        <p id="notice">正在载入特征与资料…</p>
-        <div id="out" hidden>
-          <div class="panel answer">
-            <div class="line">
-              <h3 id="status">鉴别结果</h3>
+      <section id="right" class="panel" aria-label="问诊结果">
+        <div class="line result-head">
+          <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#leaf"/></svg> <span id="status">初步鉴别</span></h2>
+          <button id="evidence" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#list"/></svg> 判断依据 <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg></button>
+        </div>
+        <div aria-live="polite" class="response">
+          <p id="notice" class="loading">正在读取叶片…</p>
+          <div id="out" hidden>
+            <div class="verdict">
+              <h3 id="answer"></h3>
               <small id="reason"></small>
             </div>
-            <h1 id="answer"></h1>
-            <div id="care" hidden></div>
+            <p id="care" hidden></p>
             <div id="details"></div>
-            <h3>你还观察到了什么？</h3>
-            <div class="choices" id="options"></div>
-            <button id="reveal">查看样本标签</button><span id="truth"></span>
+            <section id="follow">
+              <div class="line">
+                <h4>你在叶片上看到了什么？</h4>
+                <button id="undo" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#undo"/></svg> 撤回补充</button>
+              </div>
+              <div class="choices" id="options"></div>
+            </section>
           </div>
-          <div class="panel compare">
-            <div class="line">
-              <h2>图像候选</h2>
-              <small>校准距离越小，排名越靠前</small>
-            </div>
-            <div id="ranks"></div>
-            <div id="distance"></div>
+        </div>
+        <div class="composer">
+          <div class="line">
+            <label for="question"><svg class="icon" aria-hidden="true"><use href="icons.svg#chat"/></svg> 提问</label>
+            <button id="reset">鉴别症状</button>
+            <button id="manage">管理建议</button>
           </div>
-          <div class="panel sources">
-            <div class="line">
-              <h2>资料与引文</h2>
-              <small id="engine"></small>
-            </div>
-            <div id="citations"></div>
-            <details>
-              <summary id="audit"></summary>
-              <pre id="raw"></pre>
-            </details>
+          <div class="question">
+            <textarea id="question" aria-label="粤语或普通话提问" rows="1" maxlength="180" placeholder="用粤语或普通话描述你看到的病斑…" ></textarea>
+            <button id="submit" title="分析叶片 (Enter)" aria-label="分析叶片"><svg class="icon" aria-hidden="true"><use href="icons.svg#send"/></svg></button>
           </div>
         </div>
       </section>
     </main>
-    <main id="results" hidden>
+    <main class="wrap" id="guide" hidden></main>
+    <main id="results" class="wrap" hidden>
       <section class="panel">
         <div class="line">
-          <h1>视觉误判如何传到回答中？</h1>
+          <h2>视觉误判如何传到回答中？</h2>
           <button id="back">返回问答 →</button>
         </div>
         <p>
@@ -144,16 +161,46 @@
         </p>
       </section>
     </main>
-    <dialog id="picker">
-      <div class="line">
-        <h2>选择番茄叶片</h2>
-        <button id="close">关闭 ×</button>
-      </div>
+    <footer class="wrap">
+      <span><svg class="icon" aria-hidden="true"><use href="icons.svg#info"/></svg> 仅供五类番茄病害教学鉴别，健康叶和未知病害也会被归入其中。</span>
+      <a href="https://github.com/spMohanty/PlantVillage-Dataset" target="_blank" rel="noopener">图像来源 · PlantVillage <svg class="icon" aria-hidden="true"><use href="icons.svg#link"/></svg></a>
+    </footer>
+    <dialog id="picker" aria-label="样本库">
+      <div class="line"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#grid"/></svg> 样本库</h2><button class="dismiss" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></div>
       <div id="grid"></div>
     </dialog>
-    <footer>
-      PlantVillage 图像 ·
-      仅供五类病害的教学鉴别，健康叶与其他病害也会被排入这五类。
-    </footer>
+    <dialog id="zoom" aria-label="查看叶片原图">
+      <div class="line"><h2 id="zoom-title"></h2><button class="dismiss" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></div>
+      <img id="original" alt="放大的叶片照片" />
+    </dialog>
+    <dialog id="proof" aria-label="判断依据">
+      <div class="line"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#list"/></svg> 判断依据</h2><button class="dismiss" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></div>
+      <h3>候选排序</h3>
+      <p>校准距离越小，排名越靠前。距离差反映两个候选的分离程度。</p>
+      <div id="ranks"></div>
+      <p id="distance"></p>
+      <h3>资料与引文</h3>
+      <p id="engine"></p>
+      <div id="citations"></div>
+      <details>
+        <summary id="audit"></summary>
+        <pre id="raw"></pre>
+      </details>
+    </dialog>
+    <dialog id="instructions" aria-labelledby="instruction-title">
+      <div class="line"><h2 id="instruction-title"><svg class="icon" aria-hidden="true"><use href="icons.svg#help"/></svg> 使用指南</h2><button class="dismiss" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></div>
+      <h3>选一张番茄叶片照片</h3>
+      <p>尽量使用自然光，拍清病斑与叶脉。可以拖入或上传 8 MB 以内的 JPEG、PNG、WebP 照片。照片仅在本机内存中处理。</p>
+      <h3>根据实物核对症状</h3>
+      <p>对照两种候选病害，选择实际可见的特征。若无法分辨，可先补拍叶背和整株。选择“管理建议”可查看有条件的防治资料。</p>
+      <h3>参考图库如何影响结果？</h3>
+      <p>每种病害有 5 张参考图。切换到“第 5 张模糊”只改变参考图，左侧待识别照片保持原样。切换后打开“判断依据”，查看当前排序、阈值和引用的资料。</p>
+      <h3>支持粤语和普通话</h3>
+      <p>示例问句可使用已保存的模型回答。自定义问题在本地生成服务可用时现场处理，否则回到原文检索。判断范围为图鉴中的五种病害。</p>
+    </dialog>
+    <dialog id="entry" aria-label="病害详情">
+      <div class="line"><h2 id="entry-title"></h2><button class="dismiss" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button></div>
+      <div id="entry-body"></div>
+    </dialog>
   </body>
 </html>

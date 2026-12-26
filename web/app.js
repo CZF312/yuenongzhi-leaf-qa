@@ -1,156 +1,271 @@
 const $ = (id) => document.getElementById(id);
-let info,
-  sample = 281,
-  photo = "",
-  blurMode = false,
-  observation = "",
-  revision = 0;
 const digits = (n) => String(n).padStart(3, "0");
-const src = (n) => `leaves/${digits(n)}.jpg`;
+const src = (n) => "leaves/" + digits(n) + ".jpg";
 const disease = (key) => info.bank[key].name;
-function item(parent, tag, text) {
+
+let info;
+let sample = 281;
+let photo = "";
+let blurMode = false;
+let revision = 0;
+
+const plates = {
+  late_blight: ["Late blight", 218],
+  early_blight: ["Early blight", 105],
+  bacterial_spot: ["Bacterial spot", 94],
+  leaf_mold: ["Leaf mold", 341],
+  septoria_leaf_spot: ["Septoria leaf spot", 445],
+};
+
+const pages = {
+  home: ["workspace", $("title").textContent, $("subtitle").textContent],
+  atlas: ["guide", "番茄病害图鉴", "对照叶片正反面的症状，查阅病害特征与管理资料。"],
+  lab: ["results", "实验数据", "对照参考图库与作答策略，追踪每一次判断的变化。"],
+};
+
+function navigate() {
+  const key = location.hash.slice(1);
+  const page = Object.hasOwn(pages, key) ? key : "home";
+  for (const [tab, [section]] of Object.entries(pages)) {
+    $(section).hidden = page !== tab;
+    if (page === tab) $(tab).setAttribute("aria-current", "page");
+    else $(tab).removeAttribute("aria-current");
+  }
+  $("title").textContent = pages[page][1];
+  $("subtitle").textContent = pages[page][2];
+  document.title = "粤农知 · " + pages[page][1];
+  window.scrollTo(0, 0);
+}
+
+function item(parent, tag, text = "") {
   const el = document.createElement(tag);
   el.textContent = text;
   parent.append(el);
   return el;
 }
-function resultPage(show) {
-  $("workspace").hidden = show;
-  $("results").hidden = !show;
-  $("lab").classList.toggle("on", show);
-  $("home").classList.toggle("on", !show);
-  window.scrollTo(0, 0);
+
+function addSource(parent, code, url) {
+  const doc = info.bank[code];
+  const link = item(parent, "a", doc.publisher + " · 查看原文 ↗");
+  link.href = url || doc.url;
+  link.target = "_blank";
+  link.rel = "noopener";
 }
-function render(data) {
-  $("status").textContent = observation
-    ? "补充观察结果"
-    : "番茄叶片 · 初步鉴别";
-  $("reason").textContent = data.reason;
-  $("answer").textContent = data.blocked
-    ? "需要更多信息"
-    : data.code
-      ? "优先核对" + disease(data.code)
-      : "先核对两种病斑特征";
-  $("details").replaceChildren();
-  $("care").hidden = !data.wants_care || data.blocked;
-  $("care").textContent = data.care
-    ? `若确认为${disease(data.code)}，可参考以下管理措施。${data.care.zh}`
-    : data.code
-      ? "当前缺少对应的番茄管理资料，暂缓建议。"
-      : "请先核对病斑特征，暂缓管理建议。";
-  $("options").replaceChildren();
-  $("options").previousElementSibling.hidden = data.blocked;
-  if (!data.blocked) {
-    for (const candidate of data.ranking.slice(0, 2)) {
-      const doc = data.evidence.find((d) => d.disease === candidate.code);
-      item($("details"), "div", candidate.name + " · " + doc.zh);
-      const button = item(
-        $("options"),
-        "button",
-        info.bank[candidate.code].observations[0],
-      );
-      button.classList.toggle("on", observation === candidate.code);
-      button.onclick = () => run(candidate.code);
-    }
-    item($("options"), "button", "无法分辨").onclick = () => run("unknown");
-    if (observation)
-      item($("options"), "button", "撤回补充").onclick = () => run();
+
+function showEntry(code) {
+  const doc = info.bank[code];
+  const [name, id] = plates[code];
+  $("entry-title").textContent = doc.name;
+  const body = $("entry-body");
+  body.replaceChildren();
+  const image = item(body, "img");
+  image.src = src(id);
+  image.alt = doc.name + "参考样本 " + digits(id);
+  item(body, "em", name);
+  for (const fact of doc.facts) {
+    item(body, "h3", { sign: "病斑特征", detail: "观察要点", care: "管理建议" }[fact.kind]);
+    item(body, "p", fact.zh);
+    item(body, "blockquote", fact.quote);
   }
-  if (observation === "unknown" && !data.blocked) {
-    $("answer").textContent = "暂缓判断，请补拍叶背与整株";
-    $("reason").textContent = "缺少可区分的细节";
+  addSource(body, code);
+  $("entry").showModal();
+}
+
+function makeAtlas() {
+  for (const [code, [name, id]] of Object.entries(plates)) {
+    const plate = item($("guide"), "button");
+    plate.className = "panel plate";
+    const image = item(plate, "img");
+    image.src = src(id);
+    image.alt = disease(code) + "参考叶片";
+    item(plate, "b", disease(code));
+    item(plate, "em", name);
+    item(plate, "span", info.bank[code].facts[0].zh);
+    plate.onclick = () => showEntry(code);
   }
-  $("truth").textContent = "";
-  $("reveal").hidden = !data.truth;
-  $("reveal").onclick = () => {
-    $("truth").textContent = "数据集标注为" + disease(data.truth);
-  };
+}
+
+function renderProof(data) {
   $("ranks").replaceChildren();
   for (const [i, c] of data.ranking.slice(0, 2).entries()) {
-    const line = item($("ranks"), "div", "");
-    item(line, "b", `${i + 1}　${c.name}`);
-    item(line, "span", c.distance.toFixed(4));
+    const row = item($("ranks"), "div");
+    item(row, "b", (i + 1) + "　" + c.name);
+    item(row, "span", c.distance.toFixed(4));
   }
+  const comparison = data.gap < data.threshold ? "低于" : "达到";
   $("distance").textContent =
-    `距离差 ${data.gap.toFixed(4)}　${data.gap < data.threshold ? "低于" : "达到"}首轮阈值 ${data.threshold.toFixed(4)}`;
+    `距离差 ${data.gap.toFixed(4)}，${comparison}首轮阈值 ${data.threshold.toFixed(4)}。`;
   $("engine").textContent = data.engine;
   $("citations").replaceChildren();
-  $("citations").parentElement.hidden = data.blocked;
   const sources = data.care ? [...data.evidence, data.care] : data.evidence;
-  sources.forEach((d) => {
-    const details = item($("citations"), "details", "");
-    item(
-      details,
-      "summary",
-      `${disease(d.disease)} · ${d.kind === "care" ? "管理" : "鉴别"}　${d.title}`,
-    );
-    item(details, "p", d.quote);
-    const link = item(
-      details,
-      "a",
-      info.bank[d.disease].publisher + " · 查看原文 ↗",
-    );
-    link.href = d.source;
-    link.target = "_blank";
-    link.rel = "noopener";
+  sources.forEach((doc) => {
+    const details = item($("citations"), "details");
+    const kind = doc.kind === "care" ? "管理" : "鉴别";
+    item(details, "summary", `${disease(doc.disease)} · ${kind}　${doc.title}`);
+    item(details, "p", doc.quote);
+    addSource(details, doc.disease, doc.source);
   });
   $("audit").textContent = data.verified
-    ? `模型节选与第 ${data.selected + 1} 条中文资料一致 · 查看核验`
-    : "未通过逐句匹配 · 查看原始输出";
+    ? `第 ${data.selected + 1} 条引文已核对 · 查看核验`
+    : data.raw ? "引文未通过核对 · 查看原始输出" : "原文摘录 · 查看请求";
   $("raw").textContent =
     `原问题　${data.question}\n鉴别请求　${data.query}\n` +
     (data.raw || "本地生成服务未开启，已返回资料原句。") +
     (data.care ? "\n管理建议另按原问题检索并核对作物、病种和用途。" : "");
   $("raw").parentElement.open = false;
+}
+
+function render(data, observation) {
+  const unknown = observation === "unknown";
+  $("status").textContent = observation ? "补充观察" : "初步鉴别";
+  $("reason").textContent = !data.raw && !data.blocked && !observation
+    ? "当前仅提供资料摘录" : data.reason;
+  $("answer").textContent = data.blocked ? "需要更多信息"
+    : unknown ? "暂缓判断，请补拍叶背与整株"
+    : data.code ? "优先核对" + disease(data.code)
+    : "请核对两种病斑特征";
+  $("out").classList.toggle("matched", Boolean(data.code));
+  $("care").hidden = !data.wants_care || data.blocked;
+  $("care").textContent = data.care
+    ? `若确认为${disease(data.code)}，${data.care.zh}`
+    : data.code ? "当前缺少对应的番茄管理资料，暂缓建议。" : "请先核对病斑特征，暂缓管理建议。";
+
+  $("details").replaceChildren();
+  $("options").replaceChildren();
+  $("follow").hidden = data.blocked;
+  $("undo").hidden = !observation;
+  $("evidence").disabled = data.blocked;
+  if (!data.blocked) {
+    for (const {code, name} of data.ranking.slice(0, 2)) {
+      const doc = data.evidence.find((d) => d.disease === code);
+      const [english, id] = plates[code];
+      const row = item($("details"), "button");
+      row.className = "candidate";
+      row.setAttribute("aria-label", "查阅" + name + "图鉴");
+      const portrait = item(row, "span");
+      const image = item(portrait, "img");
+      image.src = src(id);
+      image.alt = name + "示例";
+      const copy = item(row, "span");
+      item(copy, "b", name);
+      item(copy, "em", english);
+      item(copy, "span", doc.zh);
+      row.onclick = () => showEntry(code);
+      const button = item($("options"), "button", info.bank[code].observations[0]);
+      button.setAttribute("aria-pressed", observation === code);
+      button.onclick = () => run(code);
+    }
+    const skip = item($("options"), "button", "无法分辨");
+    skip.setAttribute("aria-pressed", unknown);
+    skip.onclick = () => run("unknown");
+    renderProof(data);
+  }
+  $("out").parentElement.style.minHeight = "";
   $("out").hidden = false;
   $("notice").hidden = true;
+  $("right").removeAttribute("aria-busy");
 }
-function pending(text) {
-  $("out").hidden = true;
+
+function pending(text, loading = false) {
+  $("right").setAttribute("aria-busy", loading);
+  const result = $("out");
+  if (!result.hidden) result.parentElement.style.minHeight = result.offsetHeight + "px";
+  result.hidden = true;
   $("notice").hidden = false;
+  $("notice").classList.toggle("loading", loading);
   $("notice").textContent = text;
+  $("evidence").disabled = true;
 }
-async function run(extra = "") {
-  observation = extra;
+
+async function run(observation = "") {
   const ticket = ++revision;
   const question = $("question").value.trim();
-  if (!question) return pending("请先填写问题。");
-  pending("正在计算类别距离、检索两条资料并核对引文…");
+  if (!question) return pending("请先填写问题，或选择下方的示例。");
+  pending("正在比对病斑与资料…", true);
   try {
     const response = await fetch("/review", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        sample,
-        photo,
-        question,
-        blur: blurMode,
-        observation: extra,
-      }),
+      body: JSON.stringify({sample, photo: photo ? photo.split(",")[1] : "", question, blur: blurMode, observation}),
     });
     const data = await response.json();
     if (ticket !== revision) return;
     if (!response.ok) throw new Error(data.error);
-    render(data);
-  } catch (e) {
-    if (ticket === revision) pending("分析失败。" + e.message);
+    $("reveal").hidden = !data.truth || !$("truth").hidden;
+    $("reveal").onclick = () => {
+      $("truth").textContent = "标注 · " + disease(data.truth);
+      $("truth").hidden = false;
+      $("reveal").hidden = true;
+    };
+    render(data, observation);
+  } catch (error) {
+    if (ticket === revision) {
+      pending("暂时无法分析。请检查本地服务和图片后重试。" + (error.message || ""));
+    }
   }
 }
-function choose(id) {
+
+function choose(id, image = "") {
   $("picker").close();
   sample = id;
-  photo = "";
-  $("file").value = "";
-  $("photo").src = src(id);
-  $("num").textContent = "样本 " + digits(id);
+  photo = image;
+  $("photo").src = photo || src(id);
+  $("num").textContent = photo ? "本地照片" : "样本 " + digits(id);
+  $("reveal").hidden = $("truth").hidden = true;
+  for (const button of document.querySelectorAll("[data-sample]")) {
+    button.setAttribute("aria-pressed", Number(button.dataset.sample) === id);
+  }
   run();
 }
+
+async function upload(file) {
+  if (!file) return;
+  const ticket = ++revision;
+  if (file.size > 8 * 1024 * 1024) return pending("请选择 8 MB 以内的照片。");
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    return pending("请上传 JPEG、PNG 或 WebP 格式的叶片照片。");
+  }
+  const reader = new FileReader();
+  reader.onerror = () => {
+    if (ticket === revision) pending("照片读取失败，请重新选择。");
+  };
+  reader.onload = async () => {
+    const preview = new Image();
+    preview.src = reader.result;
+    try {
+      await preview.decode();
+      if (ticket === revision && preview.naturalWidth * preview.naturalHeight > 24000000) {
+        return pending("请选择 2400 万像素以内的照片。");
+      }
+      if (ticket === revision) choose(null, reader.result);
+    } catch {
+      if (ticket === revision) pending("图片无法打开，请重新选择。");
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
 function setMode(blur) {
   blurMode = blur;
-  $("blur").classList.toggle("on", blur);
-  $("clear").classList.toggle("on", !blur);
+  $("clear").setAttribute("aria-pressed", !blur);
+  $("blur").setAttribute("aria-pressed", blur);
   run();
 }
+
+function addSample(id, quick) {
+  const button = document.createElement("button");
+  button.dataset.sample = id;
+  const image = item(button, "img");
+  image.src = src(id);
+  image.alt = quick ? "选择样本 " + digits(id) : "";
+  if (quick) $("strip").insertBefore(button, $("gallery"));
+  else {
+    item(button, "span", digits(id));
+    $("grid").append(button);
+  }
+  button.onclick = () => choose(id);
+}
+
 function results() {
   const summary = info.summary;
   const names = {
@@ -204,19 +319,41 @@ function results() {
       item(tr, "td", value);
   }
 }
+
+function ask() {
+  run();
+  if (matchMedia("(max-width: 800px)").matches) $("right").scrollIntoView();
+}
+
 async function init() {
-  info = await (await fetch("/info")).json();
+  navigate();
+  window.addEventListener("hashchange", navigate);
+  $("back").onclick = () => location.hash = "home";
+  $("help").onclick = $("settings").onclick = () => $("instructions").showModal();
+  for (const dialog of document.querySelectorAll("dialog")) {
+    dialog.querySelector(".dismiss").onclick = () => dialog.close();
+    dialog.onclick = (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    };
+  }
+  const response = await fetch("/info");
+  if (!response.ok) throw new Error();
+  info = await response.json();
   $("question").value = info.question;
   $("gallery").onclick = () => $("picker").showModal();
-  $("close").onclick = () => $("picker").close();
-  $("home").onclick = $("back").onclick = () => resultPage(false);
-  $("lab").onclick = () => resultPage(true);
+  $("evidence").onclick = () => $("proof").showModal();
+  $("expand").onclick = () => {
+    $("zoom-title").textContent = $("num").textContent;
+    $("original").src = $("photo").src;
+    $("zoom").showModal();
+  };
   $("clear").onclick = () => setMode(false);
   $("blur").onclick = () => setMode(true);
-  $("submit").onclick = () => {
-    run();
-    if (innerWidth < 850) $("right").scrollIntoView();
-  };
+  $("undo").onclick = () => run();
+  $("submit").onclick = ask;
   $("reset").onclick = () => {
     $("question").value = info.question;
     run();
@@ -227,32 +364,36 @@ async function init() {
   };
   $("question").oninput = () => {
     revision++;
-    pending("问题已修改，点击“分析叶片”重新核验。");
+    pending("按回车或点击发送按钮，重新分析叶片。");
+  };
+  $("question").onkeydown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      ask();
+    }
   };
   $("file").onchange = () => {
-    const file = $("file").files[0];
-    if (!file) return;
-    const ticket = ++revision;
-    if (file.size > 8 * 1024 * 1024) return pending("请上传小于 8 MB 的照片。");
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (ticket !== revision) return;
-      photo = reader.result.split(",")[1];
-      $("photo").src = reader.result;
-      $("num").textContent = "本地照片";
-      run();
-    };
-    reader.readAsDataURL(file);
+    upload($("file").files[0]);
+    $("file").value = "";
   };
-  for (const id of info.examples) {
-    const button = item($("grid"), "button", "");
-    item(button, "img", "").src = src(id);
-    item(button, "span", digits(id));
-    button.onclick = () => choose(id);
-  }
+  const dropzone = document.querySelector(".inputs");
+  dropzone.ondragover = (e) => {
+    e.preventDefault();
+    dropzone.classList.add("dragging");
+  };
+  dropzone.ondragleave = (e) => {
+    if (!dropzone.contains(e.relatedTarget)) dropzone.classList.remove("dragging");
+  };
+  dropzone.ondrop = (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragging");
+    upload(e.dataTransfer.files[0]);
+  };
+  for (const id of [281, 140, 98, 445]) addSample(id, true);
+  for (const id of info.examples) addSample(id, false);
+  makeAtlas();
   results();
   choose(281);
 }
-init().catch(() =>
-  pending("请先启动本地服务，再从运行窗口给出的网址打开页面。"),
-);
+
+init().catch(() => pending("无法读取资料。请启动本地服务，再刷新页面。"));
